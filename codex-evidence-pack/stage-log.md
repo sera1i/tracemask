@@ -38,6 +38,14 @@ All times use Asia/Kolkata. Append one record per chat and link its model row.
 - **Checks** — Git, shell and workspace edits. Node 22.22.1 passed npm run typecheck, npm run lint, npm test (1/1), npm run build and npm run build:cli. CLI help and version 0.1.0 worked. Six in-memory forbidden import probes were rejected.
 - **Gaps** — No dev server or browser check. No detection, restore or full UI. test:redos and scan:self are explicit pending commands. Benchmarks remain unrun. Duration and tokens unavailable.
 
+### Chat 4 · Stage 3B-1 · 20 Dec 2026 · [Model log, row 4](model-discipline-log.md)
+
+- **Request** — Lock Benchmark 1 before implementation. First workspace check at 19:35:34 IST on clean main. Created feat/core-engine.
+- **Response** — Added [public stubs](../src/core/index.ts), [internal candidate stubs](../src/core/candidates.ts), [synthetic fixtures](../tests/fixtures/synthetic.ts), [40 contract cases](../tests/core.spec.test.ts) and [256 properties](../tests/core.property.test.ts). No engine logic.
+- **Decisions** — Ten cases each for precedence, conflicts/collisions, JSON and HAR. Test ordering, resolution and entropy independently through typed helpers. Seed 20261220 generates 64 documents per format in fixed order. Reproduce by seed, format and index. No shrinking.
+- **Checks** — Git, workspace editing, npm and Vitest JSON report inspection. npm run typecheck and npm run lint exited 0. npm test with JSON reporter exited 1 as expected. Smoke passed 1/1. All 40 spec and 256 property failures threw Not implemented. First frames across both suites were sanitize (289), restore (1), compareMatches (2), resolveMatches (3) and qualifiesForEntropy (1).
+- **Limits** — Assertions after a stub remain unverified. The committed tests are visible to both arms, so this is a shared baseline, not a blind holdout. Freeze this revision for both arms. Neither benchmark arm has run. Duration and tokens unavailable.
+
 ## 4. Test
 
 Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.
