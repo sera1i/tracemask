@@ -95,6 +95,27 @@ function plain(scan: Scan, s: Source) {
   }
 }
 
+function urlEnd(text: string, start: number, quoted: boolean) {
+  const adjacentUrl = /[\]}),;.([{]+'[a-z][a-z0-9+.-]{0,31}:\/\/(?=[^\s<>"])/iy
+  let closing: number | undefined
+  let backslashes = 0
+  let i = start
+  for (; i < text.length && !/[\s<>"]/.test(text[i]!); i++) {
+    const char = text[i]!
+    if (quoted && char === "'" && backslashes % 2 === 0) {
+      // Keep the last plausible delimiter unless a separate quoted URL starts.
+      const next = text[i + 1]
+      if (!next || /[\s<>"\]}),;.]/.test(next)) {
+        closing = i
+        adjacentUrl.lastIndex = i + 1
+        if (adjacentUrl.test(text)) break
+      }
+    }
+    backslashes = char === '\\' ? backslashes + 1 : 0
+  }
+  return closing ?? i
+}
+
 // Never run an email matcher across the userinfo/host separator.
 export function readText(scan: Scan, s: Source) {
   scan.reserve(s.text)
@@ -104,15 +125,7 @@ export function readText(scan: Scan, s: Source) {
     if (cursor < m.index) plain(scan, slice(s, cursor, m.index))
     cursor = m.index + m[0].length
     if (m[1]) {
-      const quoted = s.text[m.index - 1] === "'"
-      // Leave the suffix for the next scan, including adjacent URLs.
-      while (cursor < s.text.length && !/[\s<>"]/.test(s.text[cursor]!)) {
-        if (quoted && s.text[cursor] === "'") {
-          const next = s.text[cursor + 1]
-          if (!next || /[\s<>"\]}),;.]/.test(next)) break
-        }
-        cursor++
-      }
+      cursor = urlEnd(s.text, cursor, s.text[m.index - 1] === "'")
       contexts.lastIndex = cursor
       readUrl(scan, slice(s, m.index, cursor))
     } else {

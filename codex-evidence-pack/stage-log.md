@@ -122,6 +122,13 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 - Node 22.22.1 and npm 11.21.3. Clean install, typecheck, lint, build and build:cli passed. CLI version 0.1.0. The default suite passed 335/335 across seven files (15.54 s), performance passed 4/4 without timeouts (1.75 s) and fuzz passed 4,000 cases (seed 20261220, 1.91 s). Self-scan covered 45 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
 - Backfilled the supplied Chat 16 usage. Both locked Benchmark #1 suites stayed unchanged. No browser rerun, push or hosted rerun for the local fix.
 
+### 21 Dec 2026 · Chats 18–19 · PR #5 local review and fix · [Model rows 17–19](model-discipline-log.md)
+
+- Per the supplied review history, [CI 50668591940](https://github.com/sera1i/tracemask/actions/runs/50668591940) passed on `8978c73`. GitHub `@codex` did not respond to the re-review trigger on that commit, so Step 29 used a local read-only Codex review. The original cases passed, but the reviewer withheld sign-off for one P2. In src/core/text.ts lines 110–112, punctuation after an escaped or internal apostrophe could end the URL early and expose a sensitive query suffix.
+- Chat 19 backfilled verified Chat 17 usage and added five cases in tests/bench2-audit-regressions.test.ts. Three failed before the fix. The scanner now counts consecutive backslashes, ignores escaped quotes and keeps the last plausible unescaped closing quote while separating adjacent quoted URLs. All 11 focused cases passed with exact restoration.
+- Node 22.22.1 and npm 11.21.3. Clean install, typecheck, lint, build and build:cli passed after removing one unnecessary regex escape flagged by lint. CLI version 0.1.0. Default suite 340/340 across seven files (11.17 s), performance 4/4 without timeouts (1.55 s), fuzz 4,000/4,000 with seed 20261220 (2.12 s). Self-scan covered 45 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
+- Both locked Benchmark #1 suites stayed unchanged. No browser rerun, push, hosted rerun or new review sign-off.
+
 ## 6. Document
 
 Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.

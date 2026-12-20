@@ -78,6 +78,19 @@ test.each([
   expect(roundTrip(input).text).toBe(prefix + url + 'TM_QUERY_01' + suffix)
 })
 
+test.each([
+  ["fetch('", "alpha\\',beta", "').then(done)"],
+  ["['", "alpha\\'beta", "']"],
+  ["['", "alpha',beta", "']"],
+  ["['", "alpha\\\\", "']"],
+  ["['", "alpha\\',beta", ""],
+])('single-quoted URL masks the full credential in case %#', (prefix, value, suffix) => {
+  const start = prefix + 'https://example.test/' + '?token='
+  const masked = roundTrip(start + value + suffix).text
+  expect(masked.includes('beta')).toBe(false)
+  expect(masked === start + 'TM_QUERY_01' + suffix).toBe(true)
+})
+
 test('adjacent single-quoted URLs are masked independently', () => {
   const url = 'https://example.test/' + '?token='
   const input = `['${url}first','${url}second']`
