@@ -17,6 +17,8 @@ All times use Asia/Kolkata. Append one record per chat and link its model row.
 
 ## 2. Plan
 
+- **Stage 2 snapshot** — `8a2c86e` committed on main during Chat 3.
+
 ### Chat 2 · 20 Dec 2026 · [Model log, row 2](model-discipline-log.md)
 
 - **Timing** — Workspace clock observed at 19:15:23 IST. Full duration and token counts unavailable.
@@ -28,7 +30,13 @@ All times use Asia/Kolkata. Append one record per chat and link its model row.
 
 ## 3. Build
 
-Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.
+### Chat 3 · Stage 3A · 20 Dec 2026 · [Model log, row 3](model-discipline-log.md)
+
+- **Request** — Commit the approved plan, scaffold the toolchain on main and stop before engine or full UI work. Workspace check at 19:23:32 IST.
+- **Response** — Added [npm scripts](../package.json), lockfile, strict web/test, core and CLI configs, [core types](../src/core/types.ts), CLI help/version, React shell and [smoke test](../tests/smoke.test.ts). Updated the plan and guide for dist-cli/.
+- **Decisions and recovery** — Used tsc for Node ESM. Initial Vite declarations conflicted with strict options and npm reported three advisories. After npm 9 resolution failures, installed updated tools with npm 11 (zero reported vulnerabilities). Fixed the lint pattern and used a concrete format in the smoke test to match the approved types.
+- **Checks** — Git, shell and workspace edits. Node 22.22.1 passed npm run typecheck, npm run lint, npm test (1/1), npm run build and npm run build:cli. CLI help and version 0.1.0 worked. Six in-memory forbidden import probes were rejected.
+- **Gaps** — No dev server or browser check. No detection, restore or full UI. test:redos and scan:self are explicit pending commands. Benchmarks remain unrun. Duration and tokens unavailable.
 
 ## 4. Test
 

@@ -1,0 +1,33 @@
+{
+  "name": "tracemask",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "bin": { "tracemask": "dist-cli/cli/index.js" },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:cli && vite build --outDir dist/web",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "test": "vitest run",
+    "test:redos": "echo 'Pending Stage 4 isolated tests' && exit 2",
+    "lint": "eslint .",
+    "typecheck": "tsc && tsc -p tsconfig.core.json && tsc -p tsconfig.cli.json --noEmit",
+    "scan:self": "echo 'Pending CLI scanner' && exit 2"
+  },
+  "dependencies": { "react": "^19", "react-dom": "^19" },
+  "devDependencies": {
+    "@eslint/js": "^10",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "eslint": "^10",
+    "eslint-plugin-react-hooks": "^7",
+    "globals": "^16",
+    "typescript": "^5.9",
+    "typescript-eslint": "^8",
+    "vite": "^8",
+    "vitest": "^4"
+  }
+}

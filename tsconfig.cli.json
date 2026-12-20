@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.core.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist-cli",
+    "types": ["node"],
+    "noEmit": false,
+    "noEmitOnError": true
+  },
+  "include": ["src/core", "src/cli"]
+}

@@ -7,7 +7,7 @@ This blueprint implements the [Stage 1 contract](01-understand.md) in later stag
 Use one npm repository and commit package-lock.json at setup. Enable strict TypeScript, noUncheckedIndexedAccess and exactOptionalPropertyTypes. Separate compiler configurations keep Node and DOM globals out of src/core/. Enforce import boundaries in lint. No runtime dependencies in core.
 
 - src/core/ owns source readers, bounded detectors, entropy, span resolution, allocation, rendering, validation and restore. Pure functions receive strings and explicit options. No mutable module state, platform APIs, I/O, clock or randomness. Use pure byte and Unicode helpers for percent escapes and JWT base64url.
-- src/cli/ supplies Node 22+ I/O. Compile CLI and core together with tsc (ES2022, NodeNext, ESM package, explicit .js relative imports, src root, dist/node output). Map the tracemask bin to dist/node/cli/index.js with a Node shebang. CI can invoke node dist/node/cli/index.js directly.
+- src/cli/ supplies Node 22+ I/O. Compile CLI and core together with tsc (ES2022, NodeNext, ESM package, explicit .js relative imports, src root, dist-cli output). Map the tracemask bin to dist-cli/cli/index.js with a Node shebang. CI can invoke node dist-cli/cli/index.js directly.
 - src/web/ bundles the same source with React, TypeScript and Vite. Build static assets to dist/web, separate from CLI cleanup. Vercel runs npm run build and serves only dist/web. Bundle presets, fonts and icons locally. No API, analytics, third-party embeds or runtime fetch. Set connect-src 'none' in production.
 - tests/ uses Vitest, seeded fast-check generators, child processes and browser automation. Keep synthetic cases labeled. See [command inventory](../AGENTS.md), .agents/skills/ and .github/workflows/ below.
 
@@ -84,7 +84,7 @@ declare function sanitize(input: string, options?: SanitizeOptions): SanitizeRes
 declare function restore(input: string, vault: unknown): RestoreResult
 ~~~
 
-Default to auto and maskKeys false. Auto recognizes object/array prefixes after whitespace, routes parsed log.entries envelopes to HAR and assignment-shaped documents to ENV, otherwise Raw. Explicit mode covers scalar JSON and ambiguous logs. CLI auto gives .har, .json and .env variants priority. Once selected, never downgrade on failure. Use iterative readers with explicit limits (proposed 128 nesting levels across layers and 16 Mi UTF-16 units per input). Reject exceeded budgets before publishing results. Validate the whole result with the selected grammar, including nested bodies. Return only code and optional original location on failure.
+Omit format for auto selection and default maskKeys to false. Auto recognizes object/array prefixes after whitespace, routes parsed log.entries envelopes to HAR and assignment-shaped documents to ENV, otherwise Raw. Explicit mode covers scalar JSON and ambiguous logs. CLI auto gives .har, .json and .env variants priority. Once selected, never downgrade on failure. Use iterative readers with explicit limits (proposed 128 nesting levels across layers and 16 Mi UTF-16 units per input). Reject exceeded budgets before publishing results. Validate the whole result with the selected grammar, including nested bodies. Return only code and optional original location on failure.
 
 ## Read the source without rewriting it
 

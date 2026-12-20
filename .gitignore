@@ -19,3 +19,4 @@ Thumbs.db
 *.tmvault.json
 *.vault.json
 tracemask-vault*
+dist-cli/
