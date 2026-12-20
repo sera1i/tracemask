@@ -8,10 +8,10 @@ export function parameters(scan: Scan, source: Source, mode: 'url' | 'form') {
   for (const m of s.text.matchAll(/[^&]+/g)) {
     const pair = slice(s, m.index, m.index + m[0].length)
     const eq = pair.text.indexOf('=')
-    const key = decode(slice(pair, 0, eq < 0 ? undefined : eq), mode)
+    const key = decode(slice(pair, 0, eq < 0 ? undefined : eq, mode === 'url' ? 'url-query-key' : undefined), mode)
     scan.observe(key)
     if (eq < 0) continue
-    const value = decode(slice(pair, eq + 1), mode)
+    const value = decode(slice(pair, eq + 1, undefined, mode === 'url' ? 'url-query' : undefined), mode)
     detect(scan, value)
     assignment(scan, value, key.text, 'query')
   }
@@ -27,19 +27,19 @@ export function readUrl(scan: Scan, source: Source) {
     const colon = authority.indexOf(':')
     const parts: [number, number][] = colon < 0 || colon > at ? [[0, at]] : [[0, colon], [colon + 1, at]]
     for (const [start, end] of parts) {
-      const credential = decode(slice(s, start, end), 'url')
+      const credential = decode(slice(s, start, end, start === 0 ? 'url-username' : 'url-password'), 'url')
       detect(scan, credential)
       scan.add(credential, 'userinfo')
     }
   }
-  detect(scan, decode(slice(s, at + 1, authority.length), 'url'))
+  detect(scan, decode(slice(s, at + 1, authority.length, 'url-host'), 'url'))
   const hash = s.text.indexOf('#')
   const end = hash < 0 ? s.text.length : hash
   const query = s.text.indexOf('?')
   const pathEnd = query >= 0 && query < end ? query : end
-  detect(scan, decode(slice(s, authority.length, pathEnd), 'url'))
+  detect(scan, decode(slice(s, authority.length, pathEnd, 'url-path'), 'url'))
   if (pathEnd < end) parameters(scan, slice(s, query + 1, end), 'url')
-  if (hash >= 0) detect(scan, decode(slice(s, hash + 1), 'url'))
+  if (hash >= 0) detect(scan, decode(slice(s, hash + 1, undefined, 'url-fragment'), 'url'))
 }
 
 function cookies(scan: Scan, s: Source, single: boolean) {
@@ -97,13 +97,20 @@ function plain(scan: Scan, s: Source) {
 // Never run an email matcher across the userinfo/host separator.
 export function readText(scan: Scan, s: Source) {
   scan.reserve(s.text)
+  // A complete structured URL can contain an apostrophe as query data.
+  const layer = s.context.at(-1)
+  if ((layer === 'json-value' || layer?.startsWith('env-')) &&
+      /^[a-z][a-z0-9+.-]{0,31}:\/\/[^\s<>"]+$/i.test(s.text)) {
+    return readUrl(scan, s)
+  }
   let cursor = 0
   for (const m of s.text.matchAll(/\b([a-z][a-z0-9+.-]{0,31}:\/\/)[^\s<>"']+|^(?:[ \t]*)(set-cookie|cookie|x-api-key|authorization|proxy-authorization):[ \t]*([^\r\n]*)/gim)) {
     if (m[2] && /^Bearer[ \t]/i.test(m[3]!) && /authorization/i.test(m[2])) continue
     if (cursor < m.index) plain(scan, slice(s, cursor, m.index))
     cursor = m.index + m[0].length
     if (m[1]) {
-      while (cursor > m.index && /[),;.]/.test(s.text[cursor - 1]!)) cursor--
+      // Punctuation is legal query data, even at the end of a sentence.
+      // Let each component detector decide which bytes belong to its match.
       readUrl(scan, slice(s, m.index, cursor))
     } else {
       header(scan, slice(s, cursor - m[3]!.length, cursor), m[2]!)
