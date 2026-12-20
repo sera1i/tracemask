@@ -105,7 +105,15 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 
 ## 5. Review
 
-Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.
+### 21 Dec 2026 · Benchmark #2 · [Model rows 13–16](model-discipline-log.md)
+
+- **Chat 13.** Seeded two mapping, two overlap, two restore and two privacy defects on `bench/audit-target` at `1d5a218`. The seeding report records eight paired controls and simulated web checks. The blind export omitted tests and Git history.
+- **Chat 14.** Arm A performed static review at low effort. It found all eight seeds and five unseeded defects without executing code.
+- **Chat 15.** Arm B performed static review at high effort. It found all eight seeds and nine unseeded defects without executing code. See the [answer key, attribution and usage comparison](benchmarks.md).
+- **Chat 16.** Checked the target diff and both reports against the specifications and merged main. Switched from main to the existing `fix/bench2-hardening` at the same commit, `8442fdd`. All nine new synthetic regression tests failed on the baseline. Fixed output aliases, scan traversal and skip ranges in the CLI. Updated core text and JWT detection and separated HAR parameter and header contexts using the existing restore checks. Confirmed the bracketed IPv6 result fails URL parsing. Deferred it because locked case 05 requires that spelling.
+- **Verification.** Used Git, GitHub, the audit-sanitizer checklist, Node 22.22.1 and npm 11.21.3. Typecheck, lint, build and build:cli passed. CLI version 0.1.0. The default suite passed 330/330 across seven files (11.42 s), including [nine regressions](../tests/bench2-audit-regressions.test.ts). Performance passed 4/4 (1.46 s, no timeouts). Fuzz passed 4,000 cases (1,000 per format, seed 20261220, 2.06 s).
+- **Self-scan.** Initial differences exposed outer quote handling and incidental prose and test matches. Preserved paired URL delimiters and clarified the examples. Final scan passed with 45 tracked files, 33 reviewed matches, zero unexpected findings and zero skips. No expectation or exclusion changes.
+- **Scope.** Both locked suites and dependencies stayed unchanged. No browser rerun, remote publication or hosted checks for this local patch.
 
 ## 6. Document
 
@@ -122,3 +130,7 @@ Pending. Record timestamp, request, response, model row, capabilities, decisions
 - [Same model row](model-discipline-log.md) · Added the requested repo-local manual checklist and linked it from AGENTS.md. The installed skill-creator quick validator passed.
 - Added read-only CI for main pushes and pull requests plus nightly 03:17 UTC and manual functional checks. The optional decimal seed uses an environment variable with run ID fallback. Both jobs use Node 22 and a 15-minute timeout.
 - Parsed both YAML files with PyYAML 6.0.3 BaseLoader and inspected triggers, permissions and steps. No hosted validation, publication or GitHub access.
+
+### 21 Dec 2026 · PR #4 follow-up · [Model rows 12 and 16](model-discipline-log.md)
+
+GitHub's [clean Codex review receipt](https://github.com/sera1i/tracemask/pull/4#issuecomment-7891995969) reports no major issues at `e17e85294e` after the `@codex review` request on [PR #4](https://github.com/sera1i/tracemask/pull/4). Git confirms this tip as the second parent of [merge 8442fdd](https://github.com/sera1i/tracemask/commit/8442fdd). GitHub reported successful verify jobs for [CI 50661992440](https://github.com/sera1i/tracemask/actions/runs/50661992440) and [Scheduled Fuzz 50662552398](https://github.com/sera1i/tracemask/actions/runs/50662552398). Chat 16 backfilled the supplied Stage 4 and 8 usage.

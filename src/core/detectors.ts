@@ -82,9 +82,9 @@ export function detect(scan: Scan, s: Source) {
       pending.delete(label)
     }
   }
-  for (const m of s.text.matchAll(/(?<![\w-])([\w-]{2,4096})\.([\w-]{2,65536})\.[\w-]{1,8192}(?![\w-])/g)) {
-    if (typeof jwtObject(m[1]!)?.alg === 'string' && jwtObject(m[2]!)) {
-      scan.add(s, 'jwt', m.index, m.index + m[0].length)
+  for (const m of s.text.matchAll(/(?<![\w-])(?=(([\w-]{2,4096})\.([\w-]{2,65536})\.[\w-]{1,8192})(?![\w-]))/g)) {
+    if (typeof jwtObject(m[2]!)?.alg === 'string' && jwtObject(m[3]!)) {
+      scan.add(s, 'jwt', m.index, m.index + m[1]!.length)
     }
   }
   for (const [id, pattern] of providers) {

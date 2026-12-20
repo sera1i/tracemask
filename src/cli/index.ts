@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync } from 'node:fs'
+import { basename, dirname, resolve } from 'node:path'
+import { readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { restore, sanitize } from '../core/index.js'
 import { CliError, decode, optionsFor, scan } from './scan.js'
@@ -22,6 +23,10 @@ const allowed = {
   sanitize: ['format', 'mask-keys', 'out', 'vault-out'],
   restore: ['vault', 'out'],
   scan: ['format', 'json', 'exclude', 'fail-on-findings'],
+}
+
+function destination(path: string) {
+  return resolve(realpathSync.native(dirname(path)), basename(path))
 }
 
 function main([command, ...args]: string[]) {
@@ -58,6 +63,9 @@ function main([command, ...args]: string[]) {
   }
 
   if (positionals.length > 1 || (command === 'restore' && !values.vault)) throw new CliError('USAGE')
+  const vaultOut = values['vault-out']
+  if (values.out && vaultOut && (resolve(values.out) === resolve(vaultOut) ||
+      destination(values.out) === destination(vaultOut))) throw new CliError('USAGE')
   const file = positionals[0] ?? '-'
   const options = optionsFor(file, format)
   const input = decode(readFileSync(file === '-' ? 0 : file))
@@ -65,11 +73,13 @@ function main([command, ...args]: string[]) {
     ? restore(input, JSON.parse(decode(readFileSync(values.vault))))
     : sanitize(input, { ...options, maskKeys: values['mask-keys'] ?? false })
   if (!result.ok) throw new CliError(result.code)
-  if (values['vault-out'] && 'vault' in result) {
+  // Claim the public destination first, even on filesystems with additional aliases.
+  if (values.out) writeFileSync(values.out, result.text, { flag: 'wx', mode: 0o600 })
+  if (vaultOut && 'vault' in result) {
     writeFileSync(2, 'Warning: plaintext vault contains original secrets. Keep local. Never share or commit.\n')
-    writeFileSync(values['vault-out'], JSON.stringify(result.vault), { flag: 'wx', mode: 0o600 })
+    writeFileSync(vaultOut, JSON.stringify(result.vault), { flag: 'wx', mode: 0o600 })
   }
-  writeFileSync(values.out ?? 1, result.text, { flag: 'wx', mode: 0o600 })
+  if (!values.out) writeFileSync(1, result.text)
 }
 
 try {
