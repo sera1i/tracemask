@@ -81,6 +81,16 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 - npm run scan:self passed with 36 tracked files, 20 reviewed matches, 0 unexpected findings and 0 skips.
 - Tests ran only after patching. No Git configuration changes or remote actions.
 
+- The user reported a clean `@codex` re-review at `3f60a0bc5c`. Local Git confirms that tip as the second parent of merge `79d7443`.
+
+### Stage 3D · Client-Side React Web Workbench · 20 Dec 2026 · [Model log, row 11](model-discipline-log.md)
+
+- Chat 11 requested a local-only React workbench on `feat/web-workbench` from `79d7443`. Applied installed `frontend-patterns` and `frontend-a11y` as read-only guidance for controlled editors, responsive panels, native controls, focus and status announcements.
+- Added four synthetic presets, highlighted findings, identity counts, local files, confirmed plaintext vault export, restore and reset. Production CSP blocks connections. No dependency, core or locked test changes.
+- Reviewed and pinned 13 synthetic source matches in the preset file. No new exclusions. Added four core-backed preset checks and a static privacy guard. Fixed the initial typecheck failure by omitting the format option for automatic detection.
+- Node 22.22.1 and npm 11.21.3 passed npm run typecheck, lint, build, build:cli, npm test (321/321 across 6 files) and npm run scan:self (39 tracked files scanned, 33 reviewed matches, 0 unexpected findings, 0 skips). CLI version 0.1.0.
+- One-off offline Chromium check with locally intercepted assets exercised all four presets, downloads, exact restores, edited restore via vault import, invalid JSON, HAR and vault, reset and horizontal fit at 375 and 1280 pixels. Observed zero post-load requests, Storage.setItem calls or IndexedDB opens. Clipboard and persistent browser automation remain unverified. No push.
+
 ## 4. Test
 
 Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.
