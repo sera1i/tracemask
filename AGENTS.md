@@ -14,13 +14,19 @@ Follow the [technical plan](docs/02-plan.md). One strict TypeScript repository u
 | `npm run dev` | Start Vite for src/web/ (React), unverified in Stage 3A |
 | `npm run build` | Run build:cli and build static web assets to dist/web |
 | `npm run build:cli` | Compile src/cli/ and src/core/ to dist-cli |
-| `npm test` | Run Vitest (currently one smoke test) |
+| `npm test` | Build the CLI and run Vitest, including child-process integration tests |
 | `npm run test:redos` | Placeholder, exits 2 until Stage 4 |
 | `npm run lint` | Check lint and core import boundaries |
 | `npm run typecheck` | Check all strict TypeScript projects without emitting |
-| `npm run scan:self` | Placeholder, exits 2 until the scanner exists |
+| `npm run scan:self` | Build the CLI and scan Git-tracked files with --fail-on-findings |
 
-Verified in Stage 3A: typecheck, lint, test, build and build:cli. Run the stub with `node dist-cli/cli/index.js --help`.
+After build:cli, run `node dist-cli/cli/index.js --help` or `--version`. Omit the input file or use `-` for stdin.
+
+- `sanitize [file] [--format auto|raw|env|json|har] [--mask-keys] [--out FILE] [--vault-out FILE]` warns before exporting a plaintext vault.
+- `restore [file] --vault FILE [--out FILE]` requires a trusted local vault. Both commands default to stdout and create new files only.
+- `scan [path ...] [--format FORMAT] [--exclude PATH]... [--json] [--fail-on-findings]` reports file numbers and UTF-16 offsets. It skips symlinks, NUL-containing files, .git, node_modules, dist and dist-cli. Success returns 0, flagged findings 1 and errors 2.
+
+Self-scan excludes only tests/fixtures/synthetic.ts. Review changes to the exact matches in src/cli/self.ts against the source before updating offsets or digests. Missing, changed or extra matches fail the check.
 
 Use codex/ feature branches and draft PRs. Inspect staged paths and patches before committing. With authorization, publish and request @codex review. Record actual comments, fixes and reruns. Keep project skills in .agents/skills/ (planned audit-sanitizer/SKILL.md) and push/PR CI plus nightly fuzz in .github/workflows/ (ci.yml and scheduled-fuzz.yml).
 
