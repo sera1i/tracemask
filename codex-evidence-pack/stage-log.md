@@ -115,6 +115,13 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 - **Self-scan.** Initial differences exposed outer quote handling and incidental prose and test matches. Preserved paired URL delimiters and clarified the examples. Final scan passed with 45 tracked files, 33 reviewed matches, zero unexpected findings and zero skips. No expectation or exclusion changes.
 - **Scope.** Both locked suites and dependencies stayed unchanged. No browser rerun, remote publication or hosted checks for this local patch.
 
+### 21 Dec 2026 · Chat 17 · PR #5 Review Fix · [Model row 17](model-discipline-log.md)
+
+- GitHub reported a successful verify job for [CI 50667640151](https://github.com/sera1i/tracemask/actions/runs/50667640151) on [PR #5](https://github.com/sera1i/tracemask/pull/5). The [`@codex review` P2](https://github.com/sera1i/tracemask/pull/5#discussion_r4994556095) on `4fb2e19727` cited AGENTS.md line 39. The query mask consumed closing quotes and surrounding syntax in src/core/text.ts.
+- Reproduced three failures for lists, chained calls and object literals. Updated readText to leave closing delimiters for the surrounding text scan. All six focused cases in tests/bench2-audit-regressions.test.ts passed, including adjacent URLs, apostrophes in raw, JSON and ENV values, and exact restoration.
+- Node 22.22.1 and npm 11.21.3. Clean install, typecheck, lint, build and build:cli passed. CLI version 0.1.0. The default suite passed 335/335 across seven files (15.54 s), performance passed 4/4 without timeouts (1.75 s) and fuzz passed 4,000 cases (seed 20261220, 1.91 s). Self-scan covered 45 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
+- Backfilled the supplied Chat 16 usage. Both locked Benchmark #1 suites stayed unchanged. No browser rerun, push or hosted rerun for the local fix.
+
 ## 6. Document
 
 Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.

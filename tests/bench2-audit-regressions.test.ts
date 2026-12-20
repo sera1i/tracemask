@@ -49,7 +49,7 @@ test('binary skip ranges count UTF-16 units and tolerate invalid bytes', () => {
   }
 })
 
-function roundTrip(input: string, format: 'raw' | 'har' = 'raw') {
+function roundTrip(input: string, format: 'raw' | 'har' | 'json' | 'env' = 'raw') {
   const result = sanitize(input, { format })
   if (!result.ok) throw new Error(result.code)
   const restored = restore(result.text, result.vault)
@@ -66,6 +66,34 @@ test('log labels preserve sensitivity of following assignments', () => {
   const sample = 'ABCDEFGHIJKLMNOPQRST' + 'uv12'
   const input = 'INFO: token=' + sample + '\nINFO: label=' + sample
   expect(roundTrip(input).text === input.replace(sample, '<<TM_ENTROPY_01>>')).toBe(true)
+})
+
+test.each([
+  ["['", "']"],
+  ["fetch('", "').then(done)"],
+  ["{url:'", "'}"],
+])('single-quoted URL preserves %s and %s', (prefix, suffix) => {
+  const url = 'https://example.test/' + '?token='
+  const input = prefix + url + 'synthetic' + suffix
+  expect(roundTrip(input).text).toBe(prefix + url + 'TM_QUERY_01' + suffix)
+})
+
+test('adjacent single-quoted URLs are masked independently', () => {
+  const url = 'https://example.test/' + '?token='
+  const input = `['${url}first','${url}second']`
+  expect(roundTrip(input).text).toBe(`['${url}TM_QUERY_01','${url}TM_QUERY_02']`)
+})
+
+test('raw and structured URLs mask the entire apostrophe-bearing value', () => {
+  const value = "alpha'beta"
+  const url = 'https://example.test/' + '?token=' + value
+  for (const [format, input] of [
+    ['raw', url],
+    ['json', JSON.stringify({ url })],
+    ['env', `URL="${url}"`],
+  ] as const) {
+    expect(roundTrip(input, format).text === input.replace(value, 'TM_QUERY_01')).toBe(true)
+  }
 })
 
 test('raw query apostrophes stay inside the credential', () => {

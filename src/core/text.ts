@@ -99,16 +99,21 @@ function plain(scan: Scan, s: Source) {
 export function readText(scan: Scan, s: Source) {
   scan.reserve(s.text)
   let cursor = 0
-  for (const m of s.text.matchAll(/\b([a-z][a-z0-9+.-]{0,31}:\/\/)[^\s<>"]+|^(?:[ \t]*)(set-cookie|cookie|(?:x-)?api-key|authorization|proxy-authorization):[ \t]*([^\r\n]*)/gim)) {
+  const contexts = /\b([a-z][a-z0-9+.-]{0,31}:\/\/)(?=[^\s<>"])|^(?:[ \t]*)(set-cookie|cookie|(?:x-)?api-key|authorization|proxy-authorization):[ \t]*([^\r\n]*)/gim
+  for (let m; (m = contexts.exec(s.text));) {
     if (cursor < m.index) plain(scan, slice(s, cursor, m.index))
     cursor = m.index + m[0].length
     if (m[1]) {
-      // Keep internal apostrophes as data. Only peel off a matching
-      // outer quote and its surrounding call or list punctuation.
-      if (s.text[m.index - 1] === "'") {
-        const closing = /'[,);]*$/.exec(m[0])
-        if (closing) cursor = m.index + closing.index
+      const quoted = s.text[m.index - 1] === "'"
+      // Leave the suffix for the next scan, including adjacent URLs.
+      while (cursor < s.text.length && !/[\s<>"]/.test(s.text[cursor]!)) {
+        if (quoted && s.text[cursor] === "'") {
+          const next = s.text[cursor + 1]
+          if (!next || /[\s<>"\]}),;.]/.test(next)) break
+        }
+        cursor++
       }
+      contexts.lastIndex = cursor
       readUrl(scan, slice(s, m.index, cursor))
     } else {
       header(scan, slice(s, cursor - m[3]!.length, cursor), m[2]!)
