@@ -46,6 +46,13 @@ All times use Asia/Kolkata. Append one record per chat and link its model row.
 - **Checks** — Git, workspace editing, npm and Vitest JSON report inspection. npm run typecheck and npm run lint exited 0. npm test with JSON reporter exited 1 as expected. Smoke passed 1/1. All 40 spec and 256 property failures threw Not implemented. First frames across both suites were sanitize (289), restore (1), compareMatches (2), resolveMatches (3) and qualifiesForEntropy (1).
 - **Limits** — Assertions after a stub remain unverified. The committed tests are visible to both arms, so this is a shared baseline, not a blind holdout. Freeze this revision for both arms. Neither benchmark arm has run. Duration and tokens unavailable.
 
+### Stage 3 · Core engine milestone · 20 Dec 2026 · [Model log, rows 5–7](model-discipline-log.md)
+
+- **Chat 5 · Arm A.** Implement the core against the locked suite. Low produced the five-file implementation in `c146bcf`.
+- **Chat 6 · Arm B.** Repeat the same prompt in a fresh session. High produced the nine-file implementation in `839aebc`, retained on `feat/core-engine` for its modular design.
+- **Reported checks.** Both passed typecheck and lint. Each went from 295/297 to 297/297 after one fix for IPv4/IPv6 placeholder recognition.
+- **Chat 7 · Evidence.** Document and commit [Benchmark #1](benchmarks.md). Checked Git ancestry and file statistics against the supplied records and scanned the four evidence files for email addresses and home paths. Tests were not rerun. Benchmark #2 remains unexecuted.
+
 ## 4. Test
 
 Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.

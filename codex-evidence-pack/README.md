@@ -6,7 +6,7 @@ Solo GeeksforGeeks × OpenAI Build with Codex challenge. Workshop 19 Dec 2026. T
 | --- | ---: | --- |
 | Lifecycle coverage and depth | 30 | [Stage log](stage-log.md), decisions and checks across eight stages |
 | Codex capability use and fit | 25 | [Session records](model-discipline-log.md), planned PR reviews, skill and workflow runs |
-| Model and reasoning discipline | 20 | [Model log](model-discipline-log.md), including rationale and unavailable metrics |
+| Model and reasoning discipline | 20 | [Model log](model-discipline-log.md), including rationale and unavailable metrics, and [benchmark results](benchmarks.md) |
 | Working result and craft | 15 | [Acceptance criteria](../docs/01-understand.md), later test results, public repo, CLI and live demo |
 | Problem and originality | 10 | [Problem, reversible masking and presets](../docs/01-understand.md) |
 
