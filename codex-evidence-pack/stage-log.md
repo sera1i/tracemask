@@ -72,6 +72,15 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 - Node 22.22.1 and npm 11.21.3 passed typecheck, lint, build:cli, build and npm test (314/314 across 5 files, 12.94 s). Direct executable reported 0.1.0. The built self-scan checked 36 tracked files with 20 reviewed matches, zero unexpected findings and zero skips.
 - No push, remote CI or Action run in this session. Stage 4 timing and browser checks remain pending.
 
+### Stage 3C · PR #2 Review Fixes · 20 Dec 2026 · [Model log, row 10](model-discipline-log.md)
+
+- The user requested local fixes on `feat/cli` for two Codex findings on PR #2 at `66aa4dd034`.
+- Git diagnostics could reach self-scan output. Self-scan now discards Git stderr and retains the generic failure message and exit code 2. A temporary POSIX fake Git emits a harmless marker and fails. The test checks invocation, both output streams and status. It skips Windows.
+- Traversal could treat a file named `-` as stdin. Scan now selects stdin from the operand before walking. Self-scan passes a tracked root-level dash as `./-`. A mixed scan verifies distinct disk and stdin offsets and checks duplicate stdin rejection separately.
+- Node 22.22.1 and npm 11.21.3 passed typecheck, lint, build:cli, build and npm test. All 316 tests passed across 5 files, including 13 CLI integration tests. The CLI reported version 0.1.0.
+- npm run scan:self passed with 36 tracked files, 20 reviewed matches, 0 unexpected findings and 0 skips.
+- Tests ran only after patching. No Git configuration changes or remote actions.
+
 ## 4. Test
 
 Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.

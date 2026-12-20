@@ -39,13 +39,14 @@ export function scan(paths: string[], format: string, excludes: string[]) {
   const findings: (Pick<Finding, 'start' | 'end' | 'detector'> & { file: number })[] = []
   const skipped: (Skip & { file: number })[] = []
   let files = 0
-  let stdin = false
+  let usedStdin = false
   for (const path of paths.length ? paths : ['-']) {
-    if (path === '-' && stdin) throw new Error()
-    if (path === '-') stdin = true
-    for (const name of path === '-' ? ['-'] : walk(path, excluded)) {
+    const fromStdin = path === '-'
+    if (fromStdin && usedStdin) throw new Error()
+    if (fromStdin) usedStdin = true
+    for (const name of fromStdin ? [path] : walk(path, excluded)) {
       const file = ++files
-      const bytes = readFileSync(name === '-' ? 0 : name)
+      const bytes = readFileSync(fromStdin ? 0 : name)
       if (bytes.includes(0)) {
         skipped.push({ file, reason: 'binary', start: 0, end: bytes.length })
         continue

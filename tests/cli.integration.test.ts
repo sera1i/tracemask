@@ -78,6 +78,33 @@ test('recursive scan skips build trees and binary data, respects excludes and pr
   run([...args, 'missing'], '', 2)
 })
 
+test.skipIf(process.platform === 'win32')('self-scan suppresses Git diagnostics on failure', () => {
+  const marker = 'temporary-git-diagnostic'
+  writeFileSync(join(cwd, 'git'), `#!/bin/sh
+echo called > invoked
+echo ${marker} >&2
+exit 1
+`, { mode: 0o700 })
+  const result = spawnSync(process.execPath, [resolve('dist-cli/cli/self.js')], {
+    cwd, env: { ...process.env, PATH: cwd }, encoding: 'utf8',
+  })
+  expect(readFileSync(join(cwd, 'invoked'), 'utf8').trim()).toBe('called')
+  expect(result.status).toBe(2)
+  expect(result.stdout).toBe('')
+  expect(result.stderr).toBe('Self-scan failed: check tracked files and reviewed matches.\n')
+  expect(result.stdout + result.stderr).not.toContain(marker)
+})
+
+test('scan reads a discovered dash from disk and an explicit dash from stdin', () => {
+  writeFileSync(join(cwd, '-'), mail)
+  const report = JSON.parse(run(['scan', '.', '-', '--json'], `text ${mail}`).stdout)
+  expect(report).toMatchObject({
+    files: 2, count: 2,
+    findings: [{ file: 1, start: 0, detector: 'email' }, { file: 2, start: 5, detector: 'email' }],
+  })
+  run(['scan', '-', '-'], '', 2)
+})
+
 test('usage errors and missing paths return 2', () => {
   for (const args of [['scan', 'missing'], ['scan', '--out', mail], ['scan', '--bad'], ['restore'], ['sanitize', '--format', 'bad']]) {
     run(args, '', 2)

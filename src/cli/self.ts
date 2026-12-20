@@ -30,7 +30,9 @@ const expected = new Map<string, [string, string]>([
 ])
 
 function check() {
-  const paths = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
+  const paths = execFileSync('git', ['ls-files', '-z'], {
+    encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+  })
     .split('\0').filter(path => path && path !== 'tests/fixtures/synthetic.ts')
   const cli = fileURLToPath(new URL('./index.js', import.meta.url))
   let mismatch = false
@@ -40,7 +42,8 @@ function check() {
     const batch = paths.filter(path => (/\.(md|tsx?|js)$/.test(path) ? 'raw' : 'auto') === format)
     if (!batch.length) continue
     const child = spawnSync(process.execPath, [
-      cli, 'scan', '--fail-on-findings', '--json', '--format', format, '--', ...batch,
+      cli, 'scan', '--fail-on-findings', '--json', '--format', format, '--',
+      ...batch.map(path => path === '-' ? './-' : path),
     ], { encoding: 'utf8' })
     if (child.status !== 0 && child.status !== 1) throw new Error()
     const report: ReturnType<typeof scan> = JSON.parse(child.stdout)
