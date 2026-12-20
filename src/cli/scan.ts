@@ -5,7 +5,7 @@ import { sanitize, type Finding, type SanitizeOptions, type Skip } from '../core
 export class CliError extends Error {}
 
 export function decode(bytes: Buffer) {
-  return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
+  return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
 }
 
 export function optionsFor(file: string, format: string): SanitizeOptions {

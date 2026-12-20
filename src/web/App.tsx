@@ -105,7 +105,7 @@ export function App() {
     setInput(value)
     setFormat(mode)
     setResult(run ? sanitize(value, mode === 'auto' ? {} : { format: mode }) : null)
-    setSnippet(undefined)
+    if (run) setSnippet(undefined)
     setRestored(undefined)
     setUploaded(undefined)
     setFileError('')
@@ -221,7 +221,7 @@ export function App() {
         </section>
       </div>
       {!returning && clean && <>
-        {!!clean.skipped.length && <p role="alert">{clean.skipped.length} opaque bodies skipped. Review before sharing.</p>}
+        {!clean.findings.length && !!clean.skipped.length && <p role="alert">{clean.skipped.length} opaque bodies skipped. Review before sharing.</p>}
         <Findings result={clean}/>
       </>}
     </main>

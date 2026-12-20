@@ -11,7 +11,7 @@ export function parameters(scan: Scan, source: Source, mode: 'url' | 'form') {
     const key = decode(slice(pair, 0, eq < 0 ? undefined : eq, mode === 'url' ? 'url-query-key' : undefined), mode)
     scan.observe(key)
     if (eq < 0) continue
-    const value = decode(slice(pair, eq + 1, undefined, mode === 'url' ? 'url-query' : undefined), mode)
+    const value = decode(slice(pair, eq + 1, undefined, mode === 'url' ? 'url-query' : undefined), 'form')
     detect(scan, value)
     assignment(scan, value, key.text, 'query')
   }

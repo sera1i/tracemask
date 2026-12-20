@@ -1,7 +1,7 @@
 import type { DetectorId, Failure, SpanMatch } from './types.js'
 
 const priority: Record<DetectorId, number> = {
-  pem: 1, jwt: 2, openai: 3, aws: 3, github: 3, stripe: 3, bearer: 4,
+  pem: 1, jwt: 2, openai: 3, aws: 3, github: 3, stripe: 3, bearer: 3,
   userinfo: 5, query: 5, cookie: 5, field: 5, email: 6, ipv6: 7, ipv4: 8, entropy: 9,
 }
 
@@ -42,7 +42,7 @@ export function resolveMatches(matches: readonly SpanMatch[]):
     previous = m
     const lo = index.get(m.start)!
     const hi = index.get(m.end)!
-    if (covered(hi) !== covered(lo)) continue
+    if (covered(hi) !== covered(Math.max(0, lo - 1))) continue
     winners.push(m)
     for (let cell = lo; cell < hi; cell++) {
       for (let i = cell + 1; i < tree.length; i += i & -i) tree[i] = tree[i]! + 1

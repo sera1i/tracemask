@@ -58,18 +58,18 @@ export function restore(input: string, value: unknown): RestoreResult {
     return { ok: false, code: 'INVALID_VAULT' }
   }
   const { original, vault } = validated
-  if (input === vault.sanitized) return original
+  if (input.trimEnd() === vault.sanitized.trimEnd()) return original
   if (input.length > limit) return { ok: false, code: 'LIMIT' }
   try {
     const options = { format: vault.format, maskKeys: vault.maskKeys }
     const { scan } = inspect(input, options, false)
-    const entries = new Map<string, Map<string, Set<string>>>()
+    const entries = new Map<string, Map<string, string[]>>()
     for (const entry of vault.entries) {
-      const contexts = new Map<string, Set<string>>()
+      const contexts = new Map<string, string[]>()
       for (const o of entry.occurrences) {
         const key = o.token + ':' + o.context.join()
-        const spellings = contexts.get(key) ?? new Set<string>()
-        spellings.add(o.raw)
+        const spellings = contexts.get(key) ?? []
+        spellings.push(o.raw)
         contexts.set(key, spellings)
       }
       entries.set(entry.id, contexts)
@@ -82,8 +82,8 @@ export function restore(input: string, value: unknown): RestoreResult {
       // only when that complete layer stack and wrapper are unchanged.
       const spellings = entry.get(marker.token + ':' + marker.context.join())
       if (!spellings) return { ok: false, code: 'INCOMPATIBLE_CONTEXT' }
-      if (spellings.size > 1) return { ok: false, code: 'AMBIGUOUS_RESTORE' }
-      edits.push({ ...marker, raw: [...spellings][0]! })
+      if (spellings.length > 1) return { ok: false, code: 'AMBIGUOUS_RESTORE' }
+      edits.push({ ...marker, raw: spellings[0]! })
     }
     const result = splice(input, edits)
     inspect(result.text, options, false)
