@@ -15,6 +15,10 @@ const expected = new Map<string, [string, string]>([
     'email@5998-6012 email@6016-6034 bearer@8093-8101 bearer@9731-9734',
     'cda3d995d4a643eb7169f3b7044e33b5cba0271b6f1f0b5edb675d14933c74f8',
   ]],
+  ['src/web/presets.ts', [
+    'email@131-148 jwt@163-210 bearer@272-288 bearer@614-630 ipv4@650-660 userinfo@757-766 userinfo@767-777 ipv4@778-788 bearer@849-865 email@889-905 aws@1128-1148 email@1387-1408 query@1731-1742',
+    '7624c8ab9cdd6299c2c60c9641a9e110fdd1a0d15e626782a15c97a243feb752',
+  ]],
   ['src/core/detectors.ts', [
     'ipv6@1572-1574',
     'b8fb9846d7de002e0e4664cb34c34017375304a37517d0cceaa2e575b57d0020',
