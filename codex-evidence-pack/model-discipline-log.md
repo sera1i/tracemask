@@ -1,0 +1,7 @@
+# Model discipline
+
+Times use Asia/Kolkata. The first timestamp is the first observed workspace check. Model and effort are user-reported.
+
+| Date & Time | Stage | Task | Model | Reasoning Effort | Duration / Tokens (if exposed) | Codex Capability Used | Why Chosen | Verified Outcome |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 19:09:06 IST | 1 · Understand | Kickoff, governance and domain contract | 6.3 Astra | Medium | Session duration unavailable / tokens unavailable | Shell inspection and workspace editing | Define detection, preservation and pass/fail rules before implementation | Confirmed empty main at kickoff, six governance and specification files created, no runtime claims |

@@ -1,0 +1,21 @@
+node_modules/
+.vite/
+.vite-temp/
+dist/
+coverage/
+.vercel/
+*.tsbuildinfo
+*.log
+.env*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+# Local mappings and private working files
+.tracemask/
+*.tmvault
+*.tmvault.json
+*.vault.json
+tracemask-vault*
