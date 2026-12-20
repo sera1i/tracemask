@@ -91,6 +91,15 @@ test.each([
   expect(masked === start + 'TM_QUERY_01' + suffix).toBe(true)
 })
 
+test.each([
+  ["['", "','other']"],
+  ["fn('", "',beta,'gamma')"],
+])('single-quoted URL preserves adjacent arguments in case %#', (prefix, suffix) => {
+  const start = prefix + 'https://example.test/' + '?token='
+  const masked = roundTrip(start + 'synthetic' + suffix).text
+  expect(masked).toBe(start + 'TM_QUERY_01' + suffix)
+})
+
 test('adjacent single-quoted URLs are masked independently', () => {
   const url = 'https://example.test/' + '?token='
   const input = `['${url}first','${url}second']`

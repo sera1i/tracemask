@@ -129,6 +129,14 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 - Node 22.22.1 and npm 11.21.3. Clean install, typecheck, lint, build and build:cli passed after removing one unnecessary regex escape flagged by lint. CLI version 0.1.0. Default suite 340/340 across seven files (11.17 s), performance 4/4 without timeouts (1.55 s), fuzz 4,000/4,000 with seed 20261220 (2.12 s). Self-scan covered 45 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
 - Both locked Benchmark #1 suites stayed unchanged. No browser rerun, push, hosted rerun or new review sign-off.
 
+### 21 Dec 2026 · Chats 20–21 · PR #5 adjacent arguments · [Model rows 18–21](model-discipline-log.md)
+
+- Backfilled Chat 18 usage for the Step 29 read-only review of `8978c73`. Chat 19 implemented `57366a5`. The user reported passing [PR #5 CI 50673954079](https://github.com/sera1i/tracemask/actions/runs/50673954079) on that commit. Chat 20's Step 31 read-only review found that the raw URL mask consumed adjacent quoted strings and arguments after commas without spaces.
+- Step 32 started clean on `fix/bench2-hardening` at `57366a5`. Both supplied regressions failed before the fix. In src/core/text.ts a complete comma-separated quoted argument, optionally after identifiers, now confirms the earlier unescaped delimiter. Backslash parity and the conservative fallback for ambiguous input remain intact. All 13 focused cases passed, including exact masking and restoration, standalone arrays, chained calls, escaped quotes, even backslashes and unquoted apostrophes.
+- Local sandbox with Node 22.22.1 and npm 11.21.3 passed typecheck, lint, build, build:cli and test:fuzz. CLI version 0.1.0. The default suite stalled on subprocess stdin and all four performance cases timed out. A temporary file-backed stdin adapter outside the repository yielded 341/342 with a self-scan stderr assertion failure. Removed the adapter.
+- The user independently verified the same worktree in an ordinary Ubuntu terminal with unchanged suites and no adapter. All four commands exited 0. npm test passed 342/342 across seven files, npm run test:performance passed 4/4, npm run test:fuzz passed 4,000/4,000 with seed 20261220 and npm run scan:self covered 45 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
+- Both locked Benchmark #1 files stayed unchanged. Step 32 usage pending until exit. No network, push, PR changes or merge.
+
 ## 6. Document
 
 Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.

@@ -97,18 +97,21 @@ function plain(scan: Scan, s: Source) {
 
 function urlEnd(text: string, start: number, quoted: boolean) {
   const adjacentUrl = /[\]}),;.([{]+'[a-z][a-z0-9+.-]{0,31}:\/\/(?=[^\s<>"])/iy
+  // A comma alone is ambiguous. Require a complete quoted sibling after any identifiers.
+  const adjacentArgument = /,(?:[a-zA-Z_$][\w$]*,)*'(?:[^'\\\r\n]|\\.)*'(?=[,\])])/y
   let closing: number | undefined
   let backslashes = 0
   let i = start
   for (; i < text.length && !/[\s<>"]/.test(text[i]!); i++) {
     const char = text[i]!
     if (quoted && char === "'" && backslashes % 2 === 0) {
-      // Keep the last plausible delimiter unless a separate quoted URL starts.
+      // Keep the last plausible delimiter unless the following syntax confirms a boundary.
       const next = text[i + 1]
       if (!next || /[\s<>"\]}),;.]/.test(next)) {
         closing = i
         adjacentUrl.lastIndex = i + 1
-        if (adjacentUrl.test(text)) break
+        adjacentArgument.lastIndex = i + 1
+        if (adjacentUrl.test(text) || adjacentArgument.test(text)) break
       }
     }
     backslashes = char === '\\' ? backslashes + 1 : 0
