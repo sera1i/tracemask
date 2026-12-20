@@ -91,9 +91,17 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 - Node 22.22.1 and npm 11.21.3 passed npm run typecheck, lint, build, build:cli, npm test (321/321 across 6 files) and npm run scan:self (39 tracked files scanned, 33 reviewed matches, 0 unexpected findings, 0 skips). CLI version 0.1.0.
 - One-off offline Chromium check with locally intercepted assets exercised all four presets, downloads, exact restores, edited restore via vault import, invalid JSON, HAR and vault, reset and horizontal fit at 375 and 1280 pixels. Observed zero post-load requests, Storage.setItem calls or IndexedDB opens. Clipboard and persistent browser automation remain unverified. No push.
 
+- Chat 12 follow-up. The user reported a clean PR #3 Codex review at `a97955080b`. Local Git confirms that tip as the second parent of merge `99a4936`. Backfilled Chat 11 usage from user-supplied totals.
+
 ## 4. Test
 
-Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.
+### 2026-12-20 23:42 IST · Chat 12 · Defensive subset
+
+- [Model row](model-discipline-log.md) · Requested ordinary performance and functional coverage on `feat/automation-and-redos` from `99a4936`. Kept core, locked tests, dependencies and self-scan rules unchanged.
+- Added separate CLI processes with a 10-second hard timeout per ordinary 128-record synthetic document. Seeded checks compare exact placeholder substitutions, parse JSON, HAR and nested response JSON, then require exact restore. Both suites run separately from the default tests.
+- The first successful run hid console totals. Switched to direct seed and count output. Seed 123456789012 passed 4,000 cases. A fractional seed was rejected before collection with status 1. No browser rerun or claims beyond the tested fixtures.
+- Node 22.22.1 and npm 11.21.3 passed `npm run typecheck`, `npm run lint`, `npm run build` and `npm run build:cli`. CLI version 0.1.0. `npm test` passed 321/321 across six files (12.84 s). `npm run test:performance` passed 4/4 (2.08 s Vitest duration). `npm run test:fuzz` passed 1/1 (2.51 s), seed 20261220, 1,000 cases each for Raw, env, JSON and HAR (4,000 total).
+- `npm run scan:self` passed with all new files staged. 44 tracked files scanned, 33 reviewed matches, 0 unexpected findings and 0 skips.
 
 ## 5. Review
 
@@ -109,4 +117,8 @@ Pending. Record timestamp, request, response, model row, capabilities, decisions
 
 ## 8. Automate
 
-Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.
+### 2026-12-20 23:42 IST · Chat 12 · Local definitions
+
+- [Same model row](model-discipline-log.md) · Added the requested repo-local manual checklist and linked it from AGENTS.md. The installed skill-creator quick validator passed.
+- Added read-only CI for main pushes and pull requests plus nightly 03:17 UTC and manual functional checks. The optional decimal seed uses an environment variable with run ID fallback. Both jobs use Node 22 and a 15-minute timeout.
+- Parsed both YAML files with PyYAML 6.0.3 BaseLoader and inspected triggers, permissions and steps. No hosted validation, publication or GitHub access.

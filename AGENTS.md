@@ -15,7 +15,8 @@ Follow the [technical plan](docs/02-plan.md). One strict TypeScript repository u
 | `npm run build` | Run build:cli and build static web assets to dist/web |
 | `npm run build:cli` | Compile src/cli/ and src/core/ to dist-cli |
 | `npm test` | Build the CLI and run Vitest, including child-process integration tests |
-| `npm run test:redos` | Placeholder, exits 2 until Stage 4 |
+| `npm run test:performance` | Build CLI and time four ordinary synthetic documents in separate processes (10 seconds each) |
+| `npm run test:fuzz` | Check 1,000 valid templates per format outside npm test. TRACEMASK_FUZZ_SEED accepts 1–16 decimal digits within the safe integer range, default 20261220 |
 | `npm run lint` | Check lint and core import boundaries |
 | `npm run typecheck` | Check all strict TypeScript projects without emitting |
 | `npm run scan:self` | Build the CLI and scan Git-tracked files with --fail-on-findings |
@@ -28,7 +29,7 @@ After build:cli, run `node dist-cli/cli/index.js --help` or `--version`. Omit th
 
 Self-scan excludes only tests/fixtures/synthetic.ts. Review changes to the exact matches in src/cli/self.ts against the source before updating offsets or digests. Missing, changed or extra matches fail the check.
 
-Use codex/ feature branches and draft PRs. Inspect staged paths and patches before committing. With authorization, publish and request @codex review. Record actual comments, fixes and reruns. Keep project skills in .agents/skills/ (planned audit-sanitizer/SKILL.md) and push/PR CI plus nightly fuzz in .github/workflows/ (ci.yml and scheduled-fuzz.yml).
+Use codex/ feature branches and draft PRs. Inspect staged paths and patches before committing. With authorization, publish and request @codex review. Record actual comments, fixes and reruns. Use the [manual review checklist](.agents/skills/audit-sanitizer/SKILL.md) for sanitizer reviews. Keep push/PR CI and nightly functional checks in .github/workflows/ (ci.yml and scheduled-fuzz.yml).
 
 ## Preserve the contract
 
