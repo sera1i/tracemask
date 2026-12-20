@@ -3,11 +3,24 @@
 ## Verify first
 
 - Run `git status --short --branch` before edits and inspect `git diff` plus new files afterward.
-- Stage 2 will confirm the package manager and lock these proposed commands. No scripts exist yet.
-  - `npm run lint` and `npm run typecheck`
-  - `npm test` and `npm run build`
-  - `npm run scan` for the repository self-scan
-- Update this guide when commands or boundaries change. Use configured Git identity only.
+- Use configured Git identity only. Update this guide when commands or boundaries change.
+
+## Locked layout and commands
+
+Follow the [technical plan](docs/02-plan.md). One strict TypeScript repository uses Node 22+ and npm. Commit package-lock.json at setup and use npm ci from a clean checkout. These scripts are planned. None exists yet.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite for src/web/ (React) |
+| `npm run build` | Run build:cli and build static web assets to dist/web |
+| `npm run build:cli` | Compile src/cli/ and src/core/ to dist/node |
+| `npm test` | Run tests/ Vitest regression, property, browser and CLI suites after build, excluding isolated timing |
+| `npm run test:redos` | Run isolated adversarial scaling tests |
+| `npm run lint` | Check lint and core import boundaries |
+| `npm run typecheck` | Check all strict TypeScript projects without emitting |
+| `npm run scan:self` | Build CLI and scan tracked text with --fail-on-findings and exact synthetic expectations |
+
+Use codex/ feature branches and draft PRs. Inspect staged paths and patches before committing. With authorization, publish and request @codex review. Record actual comments, fixes and reruns. Keep project skills in .agents/skills/ (planned audit-sanitizer/SKILL.md) and push/PR CI plus nightly fuzz in .github/workflows/ (ci.yml and scheduled-fuzz.yml).
 
 ## Preserve the contract
 

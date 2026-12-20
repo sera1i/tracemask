@@ -1,6 +1,6 @@
 # TraceMask · Codex evidence index
 
-Solo GeeksforGeeks × OpenAI Build with Codex challenge. Workshop 19 Dec 2026. Target submission 16 Jan 2027, estimated deadline 19 Jan 2027 per kickoff brief. Only Stage 1 is documented so far.
+Solo GeeksforGeeks × OpenAI Build with Codex challenge. Workshop 19 Dec 2026. Target submission 16 Jan 2027, estimated deadline 19 Jan 2027 per kickoff brief. Stages 1 and 2 cover the [domain contract](../docs/01-understand.md) and [technical plan](../docs/02-plan.md).
 
 | Judging area | Points | Where to look |
 | --- | ---: | --- |

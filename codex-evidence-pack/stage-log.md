@@ -4,6 +4,8 @@ All times use Asia/Kolkata. Append one record per chat and link its model row.
 
 ## 1. Understand
 
+- **Stage 1 snapshot** — `44989a9` committed during Chat 2 after approval. All six files included, clean main immediately afterward.
+
 ### Chat 1 · 20 Dec 2026 · [Model log, row 1](model-discipline-log.md)
 
 - **Timing** — First workspace check 19:09:06 IST. Specification written by 19:11:03 IST. Full session duration and token counts unavailable.
@@ -15,7 +17,14 @@ All times use Asia/Kolkata. Append one record per chat and link its model row.
 
 ## 2. Plan
 
-Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.
+### Chat 2 · 20 Dec 2026 · [Model log, row 2](model-discipline-log.md)
+
+- **Timing** — Workspace clock observed at 19:15:23 IST. Full duration and token counts unavailable.
+- **Request summary** — Commit only the six Stage 1 files, plan the shared engine, adapters, verification and automation, update governance and evidence, then stop for approval.
+- **Response summary** — Committed Stage 1 as `44989a9`. Drafted the [technical blueprint](../docs/02-plan.md), locked the command inventory in [AGENTS.md](../AGENTS.md) and updated the [index](README.md) and both logs.
+- **Decisions** — Approved plaintext opt-in vault warning, atomic JSON/HAR errors, sensitive-context entropy (24–256 characters, ≥4.0 bits/character), 0/1/2 CLI statuses and isolated ReDoS checks. Proposed raw occurrence records plus a sanitized snapshot, 256 seeded cases and two controlled Light vs. High comparisons.
+- **Capabilities and checks** — Shell, Git and workspace editing. Verified effective identity from user Git config, six staged paths, staged whitespace and clean post-commit status. Reviewed Stage 2 diff and new plan, relative links, model columns, contracts, scripts and eight gate mappings.
+- **Gaps** — Stage 2 awaits commit approval. No installs, scaffold, implementation, runtime checks, benchmark runs, PRs, deployment or workflow runs. Validate proposed limits and test budgets during Build and Test.
 
 ## 3. Build
 
