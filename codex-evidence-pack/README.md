@@ -1,10 +1,10 @@
 # TraceMask · Codex evidence index
 
-Solo GeeksforGeeks × OpenAI Build with Codex challenge. Workshop 19 Dec 2026. Target submission 16 Jan 2027, estimated deadline 19 Jan 2027 per kickoff brief. Stages 1 and 2 cover the [domain contract](../docs/01-understand.md) and [technical plan](../docs/02-plan.md).
+Solo GeeksforGeeks × OpenAI Build with Codex challenge. Workshop 19 Dec 2026. Stages 1 and 2 cover the [domain contract](../docs/01-understand.md) and [technical plan](../docs/02-plan.md).
 
 | Judging area | Points | Where to look |
 | --- | ---: | --- |
-| Lifecycle coverage and depth | 30 | [Stage log](stage-log.md), decisions and checks across eight stages |
+| Lifecycle coverage and depth | 30 | [Stage log](stage-log.md), decisions and checks through the workbench redesign |
 | Codex capability use and fit | 25 | [Session records](model-discipline-log.md), PR reviews, [manual checklist](../.agents/skills/audit-sanitizer/SKILL.md) and [workflows](../.github/workflows/) |
 | Model and reasoning discipline | 20 | [Model log](model-discipline-log.md), including rationale and unavailable metrics, and [benchmark results](benchmarks.md) |
 | Working result and craft | 15 | [Acceptance criteria](../docs/01-understand.md), [CLI quickstart](../README.md) and [live demo](https://tracemask.vercel.app) |
@@ -14,7 +14,7 @@ Solo GeeksforGeeks × OpenAI Build with Codex challenge. Workshop 19 Dec 2026. T
 
 - **B1** started at `9a739da`. Both `bench/core-light` (`c146bcf`) and `feat/core-engine` (`839aebc`) reached 297/297. Low used 35.4% fewer total tokens. The selected high arm continued through review before PR #1 merged.
 - **B2** used a separate `bench/audit-target` snapshot (`1d5a218`) from `8442fdd`. Both arms found 8/8 seeded cases. High found 17 total and low found 13. PR #5 started from clean `8442fdd` and merged nine unseeded fixes with regressions.
-- **Production** was verified on main `185a8c7`. The [proposed response headers](../vercel.json) remain local. See the [shipping record](stage-log.md#7-ship) for smoke-test limits.
+- **Production** through [PRs #1–#7](#merge-and-workflow-record) at `1913e0a` includes the [verified response headers](stage-log.md#production-headers) and the [3D Vault Workbench](stage-log.md#9-modern-workbench-ui) with a zero-dependency canvas scene and in-memory Dark/Light mode. PR #7 passed 351/351 tests across 9 test files and self-scan across 50 tracked files.
 
 ## Merge and workflow record
 
@@ -27,10 +27,10 @@ Local Git supplies the first parent (base), second parent (reviewed head) and me
 | [#3 Workbench](https://github.com/sera1i/tracemask/pull/3) | `79d7443` | `a979550` | `99a4936` |
 | [#4 Automation](https://github.com/sera1i/tracemask/pull/4) | `99a4936` | `e17e852` | `8442fdd` |
 | [#5 Audit hardening](https://github.com/sera1i/tracemask/pull/5) | `8442fdd` | `60f3082` | `185a8c7` |
+| [#6 Documentation and CSP](https://github.com/sera1i/tracemask/pull/6) | `185a8c7` | `aa8e84b` | `eb21bb0` |
+| [#7 3D Vault Workbench](https://github.com/sera1i/tracemask/pull/7) | `eb21bb0` | `f61070a` | `1913e0a` |
 
 - PR #4 follow-up passed CI [50661992440](https://github.com/sera1i/tracemask/actions/runs/50661992440) and Scheduled Fuzz [50662552398](https://github.com/sera1i/tracemask/actions/runs/50662552398).
 - PR #5 passed CI at `4fb2e19` [50667640151](https://github.com/sera1i/tracemask/actions/runs/50667640151), `8978c73` [50668591940](https://github.com/sera1i/tracemask/actions/runs/50668591940), `57366a5` [50673954079](https://github.com/sera1i/tracemask/actions/runs/50673954079) and `60f3082` [50726552098](https://github.com/sera1i/tracemask/actions/runs/50726552098).
-
-## Submission preparation
-
-Combine the index, logs, benchmarks and selected excerpts into one self-contained Markdown file or PDF. Convert relative links to anchors or public permalinks, review privacy and verify the final size stays within 10,000,000 bytes. Assembly and upload remain pending.
+- PR #6 passed [CI 50731467244](https://github.com/sera1i/tracemask/actions/runs/50731467244).
+- PR #7 passed [CI 50736816221](https://github.com/sera1i/tracemask/actions/runs/50736816221).

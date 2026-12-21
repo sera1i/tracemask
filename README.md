@@ -10,7 +10,7 @@ TraceMask replaces sensitive values in debugging material with reversible placeh
 2. Presets sanitize automatically. For your own text, select **Sanitize**. The HAR example has seven findings. Compare the request and response to see repeated identities.
 3. Switch to **Restore** and run it against the unchanged sanitized text. The in-memory vault restores the original exactly. **Clear session** resets the editors, results and vault. It cannot remove downloaded files or clipboard copies.
 
-The React workbench processes text locally without uploading inputs or mappings. Vault export is optional and **contains plaintext originals**. Keep it private and use only a trusted matching vault.
+The 3D Vault Workbench includes a zero-dependency canvas scene and a Dark/Light switch that keeps your choice in memory. The React workbench processes text locally without sending inputs or mappings off-device. Vault export is optional and **contains plaintext originals**. Keep it private and use only a trusted matching vault.
 
 ## Run locally
 
@@ -37,7 +37,7 @@ The CLI exits **0** on success, including findings in an ordinary scan, **1** fo
 ## Architecture and privacy
 
 - [Core](src/core/) is pure, dependency-free TypeScript shared by the [web](src/web/) and [CLI](src/cli/) adapters. It resolves overlaps before editing and fails closed if a sensitive span would remain partially exposed. Restore checks context so an edited placeholder cannot move between incompatible fields.
-- The [verified live build](https://tracemask.vercel.app) came from main `185a8c7`. The browser loads same-origin static assets. The build embeds a CSP meta tag. [This branch’s Vercel headers](vercel.json) await deployment. Both policies set `connect-src 'none'`, blocking Fetch, XHR, WebSocket and similar connections. Other resource loads have separate rules.
+- The [live build](https://tracemask.vercel.app) at `1913e0a` loads same-origin static assets. Both the HTML policy and [deployed response headers](vercel.json) set `connect-src 'none'`, blocking Fetch, XHR, WebSocket and similar connections. Other resource loads have separate rules.
 - An earlier offline Chromium smoke test observed no post-load requests or browser storage writes through the monitored APIs. That observation covers the tested flows only. The live smoke test had no DevTools network recording.
 
 ## Verify
@@ -59,5 +59,7 @@ The CLI exits **0** on success, including findings in an ordinary scan, **1** fo
 | --- | --- | --- | --- |
 | B1 · Oracle-guided core from `9a739da` | `bench/core-light` at `c146bcf`, 297/297, 43,177 tokens | `feat/core-engine` at `839aebc`, 297/297, 66,881 tokens | Low used 35.4% fewer total tokens. High was retained for modularity. |
 | B2 · Blind static audit of `bench/audit-target` at `1d5a218`, without tests or history | 13 findings (8/8 seeded, 4 shared, 1 unique), 46,473 tokens | 17 findings (8/8 seeded, 4 shared, 5 unique), 56,318 tokens | High used 21.2% more total tokens. [PR #5](https://github.com/sera1i/tracemask/pull/5) merged fixes and regressions for 9 of 10 distinct unseeded cases at `185a8c7`. |
+
+[PRs #1–#7](codex-evidence-pack/README.md#merge-and-workflow-record) merged through `1913e0a`. PR #7 passed 351/351 tests across 9 test files.
 
 Each comparison used one run per arm. See the [stage log](codex-evidence-pack/stage-log.md), [model discipline log](codex-evidence-pack/model-discipline-log.md), [manual review checklist](.agents/skills/audit-sanitizer/SKILL.md) and [CI workflows](.github/workflows/).

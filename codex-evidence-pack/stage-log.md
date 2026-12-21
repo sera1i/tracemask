@@ -1,6 +1,6 @@
 # Lifecycle and chat log
 
-All times use Asia/Kolkata. Append one record per chat and link its model row.
+All times use Asia/Kolkata. Session metadata is in the [model discipline log](model-discipline-log.md).
 
 ## 1. Understand
 
@@ -13,7 +13,7 @@ All times use Asia/Kolkata. Append one record per chat and link its model row.
 - **Response summary** — Created .gitignore, [AGENTS.md](../AGENTS.md), the [rubric index](README.md), both logs and the [domain contract](../docs/01-understand.md). Defined four synthetic demos and eight acceptance gates for one local core across web, CLI and Action.
 - **Decisions** — Rank source spans before editing, reject partial exposure, reserve existing IDs and retain raw occurrence spellings for exact restore. Keep mappings local.
 - **Capabilities and checks** — Shell, Git inspection, workspace editing and structural checks for file inventory, links, stage headings, model columns and sample ignored paths. No runtime behavior tested.
-- **Open for confirmation** — Plaintext opt-in export, strict conflict handling, entropy thresholds and performance budgets. Stage 2 planning with High effort is proposed. No packages installed, application code written or commits made.
+- **Design questions at kickoff** — Plaintext opt-in export, strict conflict handling, entropy thresholds and performance budgets. No packages installed, application code written or commits made.
 
 ## 2. Plan
 
@@ -26,7 +26,7 @@ All times use Asia/Kolkata. Append one record per chat and link its model row.
 - **Response summary** — Committed Stage 1 as `44989a9`. Drafted the [technical blueprint](../docs/02-plan.md), locked the command inventory in [AGENTS.md](../AGENTS.md) and updated the [index](README.md) and both logs.
 - **Decisions** — Approved plaintext opt-in vault warning, atomic JSON/HAR errors, sensitive-context entropy (24–256 characters, ≥4.0 bits/character), 0/1/2 CLI statuses and isolated ReDoS checks. Proposed raw occurrence records plus a sanitized snapshot, 256 seeded cases and two controlled Light vs. High comparisons.
 - **Capabilities and checks** — Shell, Git and workspace editing. Verified effective identity from user Git config, six staged paths, staged whitespace and clean post-commit status. Reviewed Stage 2 diff and new plan, relative links, model columns, contracts, scripts and eight gate mappings.
-- **Gaps** — Stage 2 awaits commit approval. No installs, scaffold, implementation, runtime checks, benchmark runs, PRs, deployment or workflow runs. Validate proposed limits and test budgets during Build and Test.
+- **Gaps** — No installs, scaffold, implementation, runtime checks, benchmark runs, PRs, deployment or workflow runs. Proposed limits and test budgets were unverified.
 
 ## 3. Build
 
@@ -36,7 +36,7 @@ All times use Asia/Kolkata. Append one record per chat and link its model row.
 - **Response** — Added [npm scripts](../package.json), lockfile, strict web/test, core and CLI configs, [core types](../src/core/types.ts), CLI help/version, React shell and [smoke test](../tests/smoke.test.ts). Updated the plan and guide for dist-cli/.
 - **Decisions and recovery** — Used tsc for Node ESM. Initial Vite declarations conflicted with strict options and npm reported three advisories. After npm 9 resolution failures, installed updated tools with npm 11 (zero reported vulnerabilities). Fixed the lint pattern and used a concrete format in the smoke test to match the approved types.
 - **Checks** — Git, shell and workspace edits. Node 22.22.1 passed npm run typecheck, npm run lint, npm test (1/1), npm run build and npm run build:cli. CLI help and version 0.1.0 worked. Six in-memory forbidden import probes were rejected.
-- **Gaps** — No dev server or browser check. No detection, restore or full UI. test:redos and scan:self are explicit pending commands. Benchmarks remain unrun. Duration and tokens unavailable.
+- **Gaps** — No dev server or browser check. No detection, restore or full UI. This session did not implement the planned ReDoS or self-scan checks, or run benchmarks. Duration and tokens unavailable.
 
 ### Chat 4 · Stage 3B-1 · 20 Dec 2026 · [Model log, row 4](model-discipline-log.md)
 
@@ -51,7 +51,7 @@ All times use Asia/Kolkata. Append one record per chat and link its model row.
 - **Chat 5 · Arm A.** Implement the core against the locked suite. Low produced the five-file implementation in `c146bcf`.
 - **Chat 6 · Arm B.** Repeat the same prompt in a fresh session. High produced the nine-file implementation in `839aebc`, retained on `feat/core-engine` for its modular design.
 - **Reported checks.** Both passed typecheck and lint. Each went from 295/297 to 297/297 after one fix for IPv4/IPv6 placeholder recognition.
-- **Chat 7 · Evidence.** Document and commit [Benchmark #1](benchmarks.md). Checked Git ancestry and file statistics against the supplied records and scanned the four evidence files for email addresses and home paths. Tests were not rerun. Benchmark #2 remains unexecuted.
+- **Chat 7 · Evidence.** Document and commit [Benchmark #1](benchmarks.md). Checked Git ancestry and file statistics against the supplied records and scanned the four evidence files for email addresses and home paths. Tests were not rerun. Benchmark #2 had not yet run.
 
 ### Stage 3 · Chat 8 · PR #1 review fixes · 20 Dec 2026 21:04 IST · [Model log, row 8](model-discipline-log.md)
 
@@ -70,7 +70,7 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 - The initial TypeScript build rejected conditional option types. A fixed option schema with command-specific validation resolved it. All 11 child-process tests passed independently.
 - Self-scan uses tracked paths, excluding only tests/fixtures/synthetic.ts. Reviewed 7 prose matches, 2 plan examples, 1 IPv6 separator and 10 inline synthetic test matches. The adapter checks exact locations, categories and digests of matched text.
 - Node 22.22.1 and npm 11.21.3 passed typecheck, lint, build:cli, build and npm test (314/314 across 5 files, 12.94 s). Direct executable reported 0.1.0. The built self-scan checked 36 tracked files with 20 reviewed matches, zero unexpected findings and zero skips.
-- No push, remote CI or Action run in this session. Stage 4 timing and browser checks remain pending.
+- No push, remote CI or Action run in this session. This session did not cover Stage 4 timing or browser checks.
 
 ### Stage 3C · PR #2 Review Fixes · 20 Dec 2026 · [Model log, row 10](model-discipline-log.md)
 
@@ -148,7 +148,7 @@ The supplied local read-only static review of PR #5 head `60f3082` was clean wit
 - **Request and scope.** Finalize the [quickstart](../README.md), [evidence index](README.md), [benchmarks](benchmarks.md) and both logs on clean `docs/final-polish-and-evidence` from `185a8c7`. Reconciled the five merge histories against Git and the supplied review, deployment and usage records.
 - **Build inspection.** Vite emitted one same-origin module and one external stylesheet in `dist/web/index.html`. The app imports CSS and the bundle showed React style property handling without an app requirement for inline styles or scripts. Kept both directives at `'self'`. The HTML meta CSP already blocks connections and limits images to data URLs. The proposed [Vercel response policy](../vercel.json) adds framing protection and applies alongside the meta policy after deployment. Static assets still load. The connection directive restricts APIs such as Fetch and XHR.
 - **Local checks.** Node 22.22.1 and npm 11.21.3 passed typecheck, lint, build and build:cli. CLI version 0.1.0. The file-based quickstart restored exactly and the masked file scanned clean. Fuzz passed 4,000 cases at seed 20261220. Six focused Vitest suites passed 309/309, including preset round trips, the static source guard and [config test](../tests/vercel.config.test.ts).
-- **Limits.** In the nested sandbox, `npm test` stalled and was interrupted. All four `npm run test:performance` child processes timed out at 10 seconds, consistent with the earlier stdin issue. No workaround or changed test harness. No browser rerun or hosted header verification. Git metadata was read-only, leaving the local commit pending. No remote changes.
+- **Limits.** In the nested sandbox, `npm test` stalled and was interrupted. All four `npm run test:performance` child processes timed out at 10 seconds, consistent with the earlier stdin issue. No workaround or changed test harness. No browser rerun or hosted header verification. Read-only Git metadata prevented a commit in the sandbox. No remote changes.
 - **Independent verification.** The unchanged commands were run without adapters on this branch in an ordinary Ubuntu terminal outside the Codex sandbox. Typecheck, lint, build and build:cli passed. The default suite passed 343/343 across eight files, performance passed 4/4 and fuzz passed 4,000/4,000 at seed 20261220. Parsing the production build HTML confirmed zero inline scripts and zero inline styles.
 - **Self-scan scope.** Before staging, `npm run scan:self` checked 45 tracked files with 33 reviewed matches, zero unexpected findings and zero skips. The three new files were checked separately. With the three new files staged, the Ubuntu self-scan checked 48 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
 
@@ -158,7 +158,21 @@ The supplied local read-only static review of PR #5 head `60f3082` was clean wit
 
 The user verified a successful [production deployment](https://tracemask.vercel.app) from main `185a8c7` with the Vite preset, repository root, `npm ci`, `npm run build`, output `dist/web` and no configured environment variables. The live HAR preset yielded seven findings, Restore matched exactly and Clear Session reset the workbench. No DevTools network recording was made during this smoke test.
 
-The earlier Chat 11 offline Chromium run used locally intercepted assets and observed no post-load requests, Storage.setItem calls or IndexedDB opens in those flows. Step 36 static checks do not measure browser traffic or storage writes. The new response headers remain proposed until deployed.
+The earlier Chat 11 offline Chromium run used locally intercepted assets and observed no post-load requests, Storage.setItem calls or IndexedDB opens in those flows. Step 36 static checks do not measure browser traffic or storage writes. The new response headers had not yet been deployed.
+
+### Production headers
+
+[PR #6](https://github.com/sera1i/tracemask/pull/6) merged `aa8e84b` without squashing at `eb21bb0`. [CI 50731467244](https://github.com/sera1i/tracemask/actions/runs/50731467244) passed and [`@codex review`](https://github.com/sera1i/tracemask/pull/6#issuecomment-7902069275) reported no major issues.
+
+The supplied [production check](https://tracemask.vercel.app) after `eb21bb0` recorded the following response. The browser showed zero console or CSP errors. The HAR preset produced seven findings, Restore matched exactly and Clear Session reset the workbench.
+
+```http
+HTTP/2 200
+content-security-policy: default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+permissions-policy: camera=(), microphone=(), geolocation=()
+```
 
 ## 8. Automate
 
@@ -176,6 +190,23 @@ GitHub's [clean Codex review receipt](https://github.com/sera1i/tracemask/pull/4
 
 ### 21 Dec 2026 · Modern Dark/Light + 3D Animated Web UI/UX
 
-Chat 24 on `feat/modern-3d-ui` from `eb21bb0` added an in-memory theme, a projected canvas vault with pause and reduced motion, and responsive controls. The stale file-read regression failed before the Clear Session epoch guard and passed afterward. All 13 web tests passed in the sandbox. Chromium startup and child-process checks were restricted there. The same commands were verified without an adapter in the ordinary Ubuntu terminal. Typecheck, lint, build and build:cli passed, with 351/351 tests across 9 files, performance 4/4 and fuzz 4,000/4,000 at seed `20261220`. A leading CSS comment prevents the first selector from triggering JSON detection. The staged `npm run scan:self` passed: 50 tracked files, 33 reviewed matches, 0 unexpected findings and 0 skips.
+Chat 24 on `feat/modern-3d-ui` from `eb21bb0` added a responsive split workbench and a Dark/Light switch with no storage writes. The zero-dependency 3D `<canvas>` vault responds to pointer movement with parallax and pulses on Sanitize, Restore and Clear Session. It supports reduced motion and pauses when the tab is hidden. The stale file-read regression failed before the Clear Session epoch guard and passed afterward. All 13 web tests passed in the sandbox. Chromium startup and child-process checks were restricted there. The same commands were verified without an adapter in the ordinary Ubuntu terminal. Typecheck, lint, build and build:cli passed, with 351/351 tests across 9 files, performance 4/4 and fuzz 4,000/4,000 at seed `20261220`. A leading CSS comment prevents the first selector from triggering JSON detection. The staged `npm run scan:self` passed: 50 tracked files, 33 reviewed matches, 0 unexpected findings and 0 skips.
 
-The final HTML contained one same-origin module and one same-origin stylesheet, with zero inline scripts, style blocks or style attributes. The local Brave test under the production CSP headers confirmed dark to light switching, a nonzero canvas, no rendered style attributes or CSP warnings, seven synthetic HAR findings, exact restoration, a cleared session and no horizontal overflow at about 375 CSS px. No frame rate was measured or guaranteed. No dependencies, core, CLI or CSP configuration changed. This change was committed locally. No push or deployment.
+The final HTML contained one same-origin module and one same-origin stylesheet, with zero inline scripts, style blocks or style attributes. The local Brave test under the production CSP headers confirmed dark to light switching, a nonzero canvas, no rendered style attributes or CSP warnings, seven synthetic HAR findings, exact restoration, a cleared session and no horizontal overflow at about 375 CSS px. No frame rate was measured or guaranteed. No dependencies, core, CLI or CSP configuration changed.
+
+[PR #7](https://github.com/sera1i/tracemask/pull/7) merged `f61070a` without squashing at `1913e0a`. [CI 50736816221](https://github.com/sera1i/tracemask/actions/runs/50736816221) passed and [`@codex review`](https://github.com/sera1i/tracemask/pull/7#issuecomment-7902820143) reported no major issues.
+
+After deployment of `1913e0a`, the supplied [production check](https://tracemask.vercel.app) confirmed that the 3D vault rendered in Dark Mode with zero console or CSP errors. The HAR preset produced seven findings, Restore matched exactly and Clear Session reset the workbench. `curl -sI` returned the [same response headers](#production-headers), including `style-src 'self'`.
+
+### Reconciliation checks
+
+Chat 25 reconciled the supplied PR #6 and #7 CI, review, production and usage records against local merge history. Only documentation changed.
+
+All eight checks passed across the two environments using npm 11.21.3.
+
+- In the sandbox with Node 22.22.1, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build:cli`, `npm run test:fuzz` and `npm run scan:self` each exited 0. Self-scan covered 50 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
+- The outer Ubuntu terminal passed `npm test` (351/351 across 9 files) and `npm run test:performance` (4/4). Both exited 0. In the sandbox the default suite reached the 65-second command limit (exit 124) and all four performance cases failed (exit 1). The test harness was unchanged.
+
+### Public documentation cleanup
+
+Chat 26 checked the PR #6 and #7 merge parents and both benchmark branch tips against local Git. The recorded usage, CI, review and production results matched the supplied records. The documentation diff covered the two READMEs and both logs. No new runtime or production results were collected in this session.
