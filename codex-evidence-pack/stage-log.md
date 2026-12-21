@@ -86,7 +86,7 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 ### Stage 3D · Client-Side React Web Workbench · 20 Dec 2026 · [Model log, row 11](model-discipline-log.md)
 
 - Chat 11 requested a local-only React workbench on `feat/web-workbench` from `79d7443`. Applied installed `frontend-patterns` and `frontend-a11y` as read-only guidance for controlled editors, responsive panels, native controls, focus and status announcements.
-- Added four synthetic presets, highlighted findings, identity counts, local files, confirmed plaintext vault export, restore and reset. Production CSP blocks connections. No dependency, core or locked test changes.
+- Added four synthetic presets, highlighted findings, identity counts, local files, confirmed plaintext vault export, restore and reset. The production build embeds a meta policy with `connect-src 'none'`. No dependency, core or locked test changes.
 - Reviewed and pinned 13 synthetic source matches in the preset file. No new exclusions. Added four core-backed preset checks and a static privacy guard. Fixed the initial typecheck failure by omitting the format option for automatic detection.
 - Node 22.22.1 and npm 11.21.3 passed npm run typecheck, lint, build, build:cli, npm test (321/321 across 6 files) and npm run scan:self (39 tracked files scanned, 33 reviewed matches, 0 unexpected findings, 0 skips). CLI version 0.1.0.
 - One-off offline Chromium check with locally intercepted assets exercised all four presets, downloads, exact restores, edited restore via vault import, invalid JSON, HAR and vault, reset and horizontal fit at 375 and 1280 pixels. Observed zero post-load requests, Storage.setItem calls or IndexedDB opens. Clipboard and persistent browser automation remain unverified. No push.
@@ -109,7 +109,7 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 
 - **Chat 13.** Seeded two mapping, two overlap, two restore and two privacy defects on `bench/audit-target` at `1d5a218`. The seeding report records eight paired controls and simulated web checks. The blind export omitted tests and Git history.
 - **Chat 14.** Arm A performed static review at low effort. It found all eight seeds and five unseeded defects without executing code.
-- **Chat 15.** Arm B performed static review at high effort. It found all eight seeds and nine unseeded defects without executing code. See the [answer key, attribution and usage comparison](benchmarks.md).
+- **Chat 15.** Arm B performed static review at high effort. It found all eight seeds and nine unseeded defects without executing code. See the [aggregate results and usage comparison](benchmarks.md).
 - **Chat 16.** Checked the target diff and both reports against the specifications and merged main. Switched from main to the existing `fix/bench2-hardening` at the same commit, `8442fdd`. All nine new synthetic regression tests failed on the baseline. Fixed output aliases, scan traversal and skip ranges in the CLI. Updated core text and JWT detection and separated HAR parameter and header contexts using the existing restore checks. Confirmed the bracketed IPv6 result fails URL parsing. Deferred it because locked case 05 requires that spelling.
 - **Verification.** Used Git, GitHub, the audit-sanitizer checklist, Node 22.22.1 and npm 11.21.3. Typecheck, lint, build and build:cli passed. CLI version 0.1.0. The default suite passed 330/330 across seven files (11.42 s), including [nine regressions](../tests/bench2-audit-regressions.test.ts). Performance passed 4/4 (1.46 s, no timeouts). Fuzz passed 4,000 cases (1,000 per format, seed 20261220, 2.06 s).
 - **Self-scan.** Initial differences exposed outer quote handling and incidental prose and test matches. Preserved paired URL delimiters and clarified the examples. Final scan passed with 45 tracked files, 33 reviewed matches, zero unexpected findings and zero skips. No expectation or exclusion changes.
@@ -135,15 +135,30 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 - Step 32 started clean on `fix/bench2-hardening` at `57366a5`. Both supplied regressions failed before the fix. In src/core/text.ts a complete comma-separated quoted argument, optionally after identifiers, now confirms the earlier unescaped delimiter. Backslash parity and the conservative fallback for ambiguous input remain intact. All 13 focused cases passed, including exact masking and restoration, standalone arrays, chained calls, escaped quotes, even backslashes and unquoted apostrophes.
 - Local sandbox with Node 22.22.1 and npm 11.21.3 passed typecheck, lint, build, build:cli and test:fuzz. CLI version 0.1.0. The default suite stalled on subprocess stdin and all four performance cases timed out. A temporary file-backed stdin adapter outside the repository yielded 341/342 with a self-scan stderr assertion failure. Removed the adapter.
 - The user independently verified the same worktree in an ordinary Ubuntu terminal with unchanged suites and no adapter. All four commands exited 0. npm test passed 342/342 across seven files, npm run test:performance passed 4/4, npm run test:fuzz passed 4,000/4,000 with seed 20261220 and npm run scan:self covered 45 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
-- Both locked Benchmark #1 files stayed unchanged. Step 32 usage pending until exit. No network, push, PR changes or merge.
+- Both locked Benchmark #1 files stayed unchanged. Step 36 backfilled the supplied Step 32 usage for `60f3082`. No network, push, PR changes or merge.
+
+### 21 Dec 2026 · Chat 22 · Step 33 · [Model row 22](model-discipline-log.md)
+
+The supplied local read-only static review of PR #5 head `60f3082` was clean within scope. The reviewer worked for 13 seconds and reran no tests. Separately, the user reported passing [CI 50726552098](https://github.com/sera1i/tracemask/actions/runs/50726552098). Local Git confirms [PR #5](https://github.com/sera1i/tracemask/pull/5) merged into main at `185a8c7` with parents `8442fdd` and `60f3082`. The merge tree matches the reviewed head.
 
 ## 6. Document
 
-Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.
+### 21 Dec 2026 · Chat 23 · Step 36 · [Model row 23](model-discipline-log.md)
+
+- **Request and scope.** Finalize the [quickstart](../README.md), [evidence index](README.md), [benchmarks](benchmarks.md) and both logs on clean `docs/final-polish-and-evidence` from `185a8c7`. Reconciled the five merge histories against Git and the supplied review, deployment and usage records.
+- **Build inspection.** Vite emitted one same-origin module and one external stylesheet in `dist/web/index.html`. The app imports CSS and the bundle showed React style property handling without an app requirement for inline styles or scripts. Kept both directives at `'self'`. The HTML meta CSP already blocks connections and limits images to data URLs. The proposed [Vercel response policy](../vercel.json) adds framing protection and applies alongside the meta policy after deployment. Static assets still load. The connection directive restricts APIs such as Fetch and XHR.
+- **Local checks.** Node 22.22.1 and npm 11.21.3 passed typecheck, lint, build and build:cli. CLI version 0.1.0. The file-based quickstart restored exactly and the masked file scanned clean. Fuzz passed 4,000 cases at seed 20261220. Six focused Vitest suites passed 309/309, including preset round trips, the static source guard and [config test](../tests/vercel.config.test.ts).
+- **Limits.** In the nested sandbox, `npm test` stalled and was interrupted. All four `npm run test:performance` child processes timed out at 10 seconds, consistent with the earlier stdin issue. No workaround or changed test harness. No browser rerun or hosted header verification. Git metadata was read-only, leaving the local commit pending. No remote changes.
+- **Independent verification.** The unchanged commands were run without adapters on this branch in an ordinary Ubuntu terminal outside the Codex sandbox. Typecheck, lint, build and build:cli passed. The default suite passed 343/343 across eight files, performance passed 4/4 and fuzz passed 4,000/4,000 at seed 20261220. Parsing the production build HTML confirmed zero inline scripts and zero inline styles.
+- **Self-scan scope.** Before staging, `npm run scan:self` checked 45 tracked files with 33 reviewed matches, zero unexpected findings and zero skips. The three new files were checked separately. With the three new files staged, the Ubuntu self-scan checked 48 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
 
 ## 7. Ship
 
-Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.
+### 21 Dec 2026 · Production record supplied for Step 36
+
+The user verified a successful [production deployment](https://tracemask.vercel.app) from main `185a8c7` with the Vite preset, repository root, `npm ci`, `npm run build`, output `dist/web` and no configured environment variables. The live HAR preset yielded seven findings, Restore matched exactly and Clear Session reset the workbench. No DevTools network recording was made during this smoke test.
+
+The earlier Chat 11 offline Chromium run used locally intercepted assets and observed no post-load requests, Storage.setItem calls or IndexedDB opens in those flows. Step 36 static checks do not measure browser traffic or storage writes. The new response headers remain proposed until deployed.
 
 ## 8. Automate
 

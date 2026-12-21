@@ -5,13 +5,32 @@ Solo GeeksforGeeks × OpenAI Build with Codex challenge. Workshop 19 Dec 2026. T
 | Judging area | Points | Where to look |
 | --- | ---: | --- |
 | Lifecycle coverage and depth | 30 | [Stage log](stage-log.md), decisions and checks across eight stages |
-| Codex capability use and fit | 25 | [Session records](model-discipline-log.md), planned PR reviews, skill and workflow runs |
+| Codex capability use and fit | 25 | [Session records](model-discipline-log.md), PR reviews, [manual checklist](../.agents/skills/audit-sanitizer/SKILL.md) and [workflows](../.github/workflows/) |
 | Model and reasoning discipline | 20 | [Model log](model-discipline-log.md), including rationale and unavailable metrics, and [benchmark results](benchmarks.md) |
-| Working result and craft | 15 | [Acceptance criteria](../docs/01-understand.md), later test results, public repo, CLI and live demo |
+| Working result and craft | 15 | [Acceptance criteria](../docs/01-understand.md), [CLI quickstart](../README.md) and [live demo](https://tracemask.vercel.app) |
 | Problem and originality | 10 | [Problem, reversible masking and presets](../docs/01-understand.md) |
 
-## Single upload
+## What to inspect
 
-After each chat, append a dated request and response record, decisions, capabilities, verification, limitations and artifact references. Pair it with a model row. Keep summaries labeled and exclude sensitive material. Capture feature-branch PRs with @codex review, the repository skill under `.agents/skills/`, CI self-scan and scheduled regression/fuzz runs when actually used.
+- **B1** started at `9a739da`. Both `bench/core-light` (`c146bcf`) and `feat/core-engine` (`839aebc`) reached 297/297. Low used 35.4% fewer total tokens. The selected high arm continued through review before PR #1 merged.
+- **B2** used a separate `bench/audit-target` snapshot (`1d5a218`) from `8442fdd`. Both arms found 8/8 seeded cases. High found 17 total and low found 13. PR #5 started from clean `8442fdd` and merged nine unseeded fixes with regressions.
+- **Production** was verified on main `185a8c7`. The [proposed response headers](../vercel.json) remain local. See the [shipping record](stage-log.md#7-ship) for smoke-test limits.
 
-At submission, assemble this index, chronological chat records, model table and selected supporting excerpts into one self-contained `CODEX_EVIDENCE_PACK.md`. Replace relative links with internal anchors or public commit permalinks. Include the live zero-login Vercel URL and tested CLI setup. Review for secrets, check links and measure final bytes. Upload one file only, at most 10,000,000 bytes. If PDF is preferred, render the same content, check tables and pagination, then upload only the verified PDF.
+## Merge and workflow record
+
+Local Git supplies the first parent (base), second parent (reviewed head) and merge. Workflow results come from the recorded GitHub checks and supplied receipts. No run IDs were supplied for PRs #1–#3.
+
+| PR | Base | Head | Merge |
+| --- | --- | --- | --- |
+| [#1 Core](https://github.com/sera1i/tracemask/pull/1) | `7266e8f` | `4ad6ba5` | `d2c06a9` |
+| [#2 CLI](https://github.com/sera1i/tracemask/pull/2) | `d2c06a9` | `3f60a0b` | `79d7443` |
+| [#3 Workbench](https://github.com/sera1i/tracemask/pull/3) | `79d7443` | `a979550` | `99a4936` |
+| [#4 Automation](https://github.com/sera1i/tracemask/pull/4) | `99a4936` | `e17e852` | `8442fdd` |
+| [#5 Audit hardening](https://github.com/sera1i/tracemask/pull/5) | `8442fdd` | `60f3082` | `185a8c7` |
+
+- PR #4 follow-up passed CI [50661992440](https://github.com/sera1i/tracemask/actions/runs/50661992440) and Scheduled Fuzz [50662552398](https://github.com/sera1i/tracemask/actions/runs/50662552398).
+- PR #5 passed CI at `4fb2e19` [50667640151](https://github.com/sera1i/tracemask/actions/runs/50667640151), `8978c73` [50668591940](https://github.com/sera1i/tracemask/actions/runs/50668591940), `57366a5` [50673954079](https://github.com/sera1i/tracemask/actions/runs/50673954079) and `60f3082` [50726552098](https://github.com/sera1i/tracemask/actions/runs/50726552098).
+
+## Submission preparation
+
+Combine the index, logs, benchmarks and selected excerpts into one self-contained Markdown file or PDF. Convert relative links to anchors or public permalinks, review privacy and verify the final size stays within 10,000,000 bytes. Assembly and upload remain pending.
