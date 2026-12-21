@@ -85,32 +85,51 @@ export function header(scan: Scan, source: Source, name: string) {
 function plain(scan: Scan, s: Source) {
   detect(scan, s)
   if (!scan.detecting) return
-  for (const m of s.text.matchAll(/\b([\w.-]{1,128})[ \t]*[:=][ \t]*["']?([^\s"',;]+)/g)) {
-    const value = m[2]!
-    if (qualifiesForEntropy(value, m[1])) {
-      const end = m.index + m[0].length
-      scan.add(s, 'entropy', end - value.length, end)
-    }
+  // Consume only the label so a following assignment gets its own match.
+  const payload = /[^\s"',;]{1,256}(?=[\s"',;]|$)/y
+  for (const m of s.text.matchAll(/\b([\w.-]{1,128})[ \t]*[:=][ \t]*["']?/g)) {
+    const start = m.index + m[0].length
+    payload.lastIndex = start
+    const value = payload.exec(s.text)?.[0]
+    if (value && qualifiesForEntropy(value, m[1])) scan.add(s, 'entropy', start, start + value.length)
   }
+}
+
+function urlEnd(text: string, start: number, quoted: boolean) {
+  const adjacentUrl = /[\]}),;.([{]+'[a-z][a-z0-9+.-]{0,31}:\/\/(?=[^\s<>"])/iy
+  // A comma alone is ambiguous. Require a complete quoted sibling after any identifiers.
+  const adjacentArgument = /,(?:[a-zA-Z_$][\w$]*,)*'(?:[^'\\\r\n]|\\.)*'(?=[,\])])/y
+  let closing: number | undefined
+  let backslashes = 0
+  let i = start
+  for (; i < text.length && !/[\s<>"]/.test(text[i]!); i++) {
+    const char = text[i]!
+    if (quoted && char === "'" && backslashes % 2 === 0) {
+      // Keep the last plausible delimiter unless the following syntax confirms a boundary.
+      const next = text[i + 1]
+      if (!next || /[\s<>"\]}),;.]/.test(next)) {
+        closing = i
+        adjacentUrl.lastIndex = i + 1
+        adjacentArgument.lastIndex = i + 1
+        if (adjacentUrl.test(text) || adjacentArgument.test(text)) break
+      }
+    }
+    backslashes = char === '\\' ? backslashes + 1 : 0
+  }
+  return closing ?? i
 }
 
 // Never run an email matcher across the userinfo/host separator.
 export function readText(scan: Scan, s: Source) {
   scan.reserve(s.text)
-  // A complete structured URL can contain an apostrophe as query data.
-  const layer = s.context.at(-1)
-  if ((layer === 'json-value' || layer?.startsWith('env-')) &&
-      /^[a-z][a-z0-9+.-]{0,31}:\/\/[^\s<>"]+$/i.test(s.text)) {
-    return readUrl(scan, s)
-  }
   let cursor = 0
-  for (const m of s.text.matchAll(/\b([a-z][a-z0-9+.-]{0,31}:\/\/)[^\s<>"']+|^(?:[ \t]*)(set-cookie|cookie|x-api-key|authorization|proxy-authorization):[ \t]*([^\r\n]*)/gim)) {
-    if (m[2] && /^Bearer[ \t]/i.test(m[3]!) && /authorization/i.test(m[2])) continue
+  const contexts = /\b([a-z][a-z0-9+.-]{0,31}:\/\/)(?=[^\s<>"])|^(?:[ \t]*)(set-cookie|cookie|(?:x-)?api-key|authorization|proxy-authorization):[ \t]*([^\r\n]*)/gim
+  for (let m; (m = contexts.exec(s.text));) {
     if (cursor < m.index) plain(scan, slice(s, cursor, m.index))
     cursor = m.index + m[0].length
     if (m[1]) {
-      // Punctuation is legal query data, even at the end of a sentence.
-      // Let each component detector decide which bytes belong to its match.
+      cursor = urlEnd(s.text, cursor, s.text[m.index - 1] === "'")
+      contexts.lastIndex = cursor
       readUrl(scan, slice(s, m.index, cursor))
     } else {
       header(scan, slice(s, cursor - m[3]!.length, cursor), m[2]!)

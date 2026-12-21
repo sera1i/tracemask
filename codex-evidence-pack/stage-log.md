@@ -105,7 +105,37 @@ The user supplied two P2 findings from `@codex review` on [PR #1](https://github
 
 ## 5. Review
 
-Pending. Record timestamp, request, response, model row, capabilities, decisions, artifacts, checks and open issues.
+### 21 Dec 2026 · Benchmark #2 · [Model rows 13–16](model-discipline-log.md)
+
+- **Chat 13.** Seeded two mapping, two overlap, two restore and two privacy defects on `bench/audit-target` at `1d5a218`. The seeding report records eight paired controls and simulated web checks. The blind export omitted tests and Git history.
+- **Chat 14.** Arm A performed static review at low effort. It found all eight seeds and five unseeded defects without executing code.
+- **Chat 15.** Arm B performed static review at high effort. It found all eight seeds and nine unseeded defects without executing code. See the [answer key, attribution and usage comparison](benchmarks.md).
+- **Chat 16.** Checked the target diff and both reports against the specifications and merged main. Switched from main to the existing `fix/bench2-hardening` at the same commit, `8442fdd`. All nine new synthetic regression tests failed on the baseline. Fixed output aliases, scan traversal and skip ranges in the CLI. Updated core text and JWT detection and separated HAR parameter and header contexts using the existing restore checks. Confirmed the bracketed IPv6 result fails URL parsing. Deferred it because locked case 05 requires that spelling.
+- **Verification.** Used Git, GitHub, the audit-sanitizer checklist, Node 22.22.1 and npm 11.21.3. Typecheck, lint, build and build:cli passed. CLI version 0.1.0. The default suite passed 330/330 across seven files (11.42 s), including [nine regressions](../tests/bench2-audit-regressions.test.ts). Performance passed 4/4 (1.46 s, no timeouts). Fuzz passed 4,000 cases (1,000 per format, seed 20261220, 2.06 s).
+- **Self-scan.** Initial differences exposed outer quote handling and incidental prose and test matches. Preserved paired URL delimiters and clarified the examples. Final scan passed with 45 tracked files, 33 reviewed matches, zero unexpected findings and zero skips. No expectation or exclusion changes.
+- **Scope.** Both locked suites and dependencies stayed unchanged. No browser rerun, remote publication or hosted checks for this local patch.
+
+### 21 Dec 2026 · Chat 17 · PR #5 Review Fix · [Model row 17](model-discipline-log.md)
+
+- GitHub reported a successful verify job for [CI 50667640151](https://github.com/sera1i/tracemask/actions/runs/50667640151) on [PR #5](https://github.com/sera1i/tracemask/pull/5). The [`@codex review` P2](https://github.com/sera1i/tracemask/pull/5#discussion_r4994556095) on `4fb2e19727` cited AGENTS.md line 39. The query mask consumed closing quotes and surrounding syntax in src/core/text.ts.
+- Reproduced three failures for lists, chained calls and object literals. Updated readText to leave closing delimiters for the surrounding text scan. All six focused cases in tests/bench2-audit-regressions.test.ts passed, including adjacent URLs, apostrophes in raw, JSON and ENV values, and exact restoration.
+- Node 22.22.1 and npm 11.21.3. Clean install, typecheck, lint, build and build:cli passed. CLI version 0.1.0. The default suite passed 335/335 across seven files (15.54 s), performance passed 4/4 without timeouts (1.75 s) and fuzz passed 4,000 cases (seed 20261220, 1.91 s). Self-scan covered 45 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
+- Backfilled the supplied Chat 16 usage. Both locked Benchmark #1 suites stayed unchanged. No browser rerun, push or hosted rerun for the local fix.
+
+### 21 Dec 2026 · Chats 18–19 · PR #5 local review and fix · [Model rows 17–19](model-discipline-log.md)
+
+- Per the supplied review history, [CI 50668591940](https://github.com/sera1i/tracemask/actions/runs/50668591940) passed on `8978c73`. GitHub `@codex` did not respond to the re-review trigger on that commit, so Step 29 used a local read-only Codex review. The original cases passed, but the reviewer withheld sign-off for one P2. In src/core/text.ts lines 110–112, punctuation after an escaped or internal apostrophe could end the URL early and expose a sensitive query suffix.
+- Chat 19 backfilled verified Chat 17 usage and added five cases in tests/bench2-audit-regressions.test.ts. Three failed before the fix. The scanner now counts consecutive backslashes, ignores escaped quotes and keeps the last plausible unescaped closing quote while separating adjacent quoted URLs. All 11 focused cases passed with exact restoration.
+- Node 22.22.1 and npm 11.21.3. Clean install, typecheck, lint, build and build:cli passed after removing one unnecessary regex escape flagged by lint. CLI version 0.1.0. Default suite 340/340 across seven files (11.17 s), performance 4/4 without timeouts (1.55 s), fuzz 4,000/4,000 with seed 20261220 (2.12 s). Self-scan covered 45 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
+- Both locked Benchmark #1 suites stayed unchanged. No browser rerun, push, hosted rerun or new review sign-off.
+
+### 21 Dec 2026 · Chats 20–21 · PR #5 adjacent arguments · [Model rows 18–21](model-discipline-log.md)
+
+- Backfilled Chat 18 usage for the Step 29 read-only review of `8978c73`. Chat 19 implemented `57366a5`. The user reported passing [PR #5 CI 50673954079](https://github.com/sera1i/tracemask/actions/runs/50673954079) on that commit. Chat 20's Step 31 read-only review found that the raw URL mask consumed adjacent quoted strings and arguments after commas without spaces.
+- Step 32 started clean on `fix/bench2-hardening` at `57366a5`. Both supplied regressions failed before the fix. In src/core/text.ts a complete comma-separated quoted argument, optionally after identifiers, now confirms the earlier unescaped delimiter. Backslash parity and the conservative fallback for ambiguous input remain intact. All 13 focused cases passed, including exact masking and restoration, standalone arrays, chained calls, escaped quotes, even backslashes and unquoted apostrophes.
+- Local sandbox with Node 22.22.1 and npm 11.21.3 passed typecheck, lint, build, build:cli and test:fuzz. CLI version 0.1.0. The default suite stalled on subprocess stdin and all four performance cases timed out. A temporary file-backed stdin adapter outside the repository yielded 341/342 with a self-scan stderr assertion failure. Removed the adapter.
+- The user independently verified the same worktree in an ordinary Ubuntu terminal with unchanged suites and no adapter. All four commands exited 0. npm test passed 342/342 across seven files, npm run test:performance passed 4/4, npm run test:fuzz passed 4,000/4,000 with seed 20261220 and npm run scan:self covered 45 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
+- Both locked Benchmark #1 files stayed unchanged. Step 32 usage pending until exit. No network, push, PR changes or merge.
 
 ## 6. Document
 
@@ -122,3 +152,7 @@ Pending. Record timestamp, request, response, model row, capabilities, decisions
 - [Same model row](model-discipline-log.md) · Added the requested repo-local manual checklist and linked it from AGENTS.md. The installed skill-creator quick validator passed.
 - Added read-only CI for main pushes and pull requests plus nightly 03:17 UTC and manual functional checks. The optional decimal seed uses an environment variable with run ID fallback. Both jobs use Node 22 and a 15-minute timeout.
 - Parsed both YAML files with PyYAML 6.0.3 BaseLoader and inspected triggers, permissions and steps. No hosted validation, publication or GitHub access.
+
+### 21 Dec 2026 · PR #4 follow-up · [Model rows 12 and 16](model-discipline-log.md)
+
+GitHub's [clean Codex review receipt](https://github.com/sera1i/tracemask/pull/4#issuecomment-7891995969) reports no major issues at `e17e85294e` after the `@codex review` request on [PR #4](https://github.com/sera1i/tracemask/pull/4). Git confirms this tip as the second parent of [merge 8442fdd](https://github.com/sera1i/tracemask/commit/8442fdd). GitHub reported successful verify jobs for [CI 50661992440](https://github.com/sera1i/tracemask/actions/runs/50661992440) and [Scheduled Fuzz 50662552398](https://github.com/sera1i/tracemask/actions/runs/50662552398). Chat 16 backfilled the supplied Stage 4 and 8 usage.

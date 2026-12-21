@@ -110,5 +110,5 @@ export class Scan {
 
 export function wrap(id: string, context: Context) {
   return context.some(layer => layer.startsWith('env-') ||
-    ['url', 'form', 'header', 'cookie'].includes(layer)) ? id : '<<' + id + '>>'
+    ['url', 'form', 'har-param', 'header', 'cookie'].includes(layer)) ? id : '<<' + id + '>>'
 }

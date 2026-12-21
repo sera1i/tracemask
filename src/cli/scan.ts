@@ -1,5 +1,5 @@
 import { lstatSync, readFileSync, readdirSync } from 'node:fs'
-import { basename, join, resolve } from 'node:path'
+import { basename, join, parse, resolve, sep } from 'node:path'
 import { sanitize, type Finding, type SanitizeOptions, type Skip } from '../core/index.js'
 
 export class CliError extends Error {}
@@ -24,6 +24,18 @@ export function optionsFor(file: string, format: string): SanitizeOptions {
 
 const ignored = new Set(['.git', 'node_modules', 'dist', 'dist-cli'])
 
+// Inspect each operand component before the OS can follow a link via a
+// trailing separator, child name or "..". Recursive children use walk's lstat.
+function throughLink(path: string) {
+  let current = parse(path).root
+  for (const part of path.slice(current.length).split(sep === '/' ? /\// : /[\\/]/)) {
+    if (!part || part === '.') continue
+    current = join(current, part)
+    if (lstatSync(current).isSymbolicLink()) return true
+  }
+  return false
+}
+
 function* walk(path: string, excluded: Set<string>): Generator<string> {
   if (excluded.has(resolve(path)) || ignored.has(basename(resolve(path)))) return
   const stat = lstatSync(path)
@@ -42,13 +54,14 @@ export function scan(paths: string[], format: string, excludes: string[]) {
   let usedStdin = false
   for (const path of paths.length ? paths : ['-']) {
     const fromStdin = path === '-'
+    if (!fromStdin && (excluded.has(resolve(path)) || throughLink(path))) continue
     if (fromStdin && usedStdin) throw new Error()
     if (fromStdin) usedStdin = true
     for (const name of fromStdin ? [path] : walk(path, excluded)) {
       const file = ++files
       const bytes = readFileSync(fromStdin ? 0 : name)
       if (bytes.includes(0)) {
-        skipped.push({ file, reason: 'binary', start: 0, end: bytes.length })
+        skipped.push({ file, reason: 'binary', start: 0, end: bytes.toString('utf8').length })
         continue
       }
       const result = sanitize(decode(bytes), optionsFor(name, format))

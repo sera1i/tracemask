@@ -4,7 +4,7 @@ export type DetectorId = 'pem' | 'jwt' | 'openai' | 'aws' | 'github' | 'stripe'
   | 'bearer' | 'userinfo' | 'query' | 'cookie' | 'field'
   | 'email' | 'ipv6' | 'ipv4' | 'entropy'
 export type Layer = 'raw' | 'json-value' | 'json-key' | 'env-bare' | 'env-single'
-  | 'env-double' | 'comment' | 'url' | 'form' | 'header' | 'cookie'
+  | 'env-double' | 'comment' | 'url' | 'form' | 'har-param' | 'header' | 'cookie'
   | 'url-username' | 'url-password' | 'url-host' | 'url-path'
   | 'url-query-key' | 'url-query' | 'url-fragment'
 export type Context = readonly Layer[] // outermost first

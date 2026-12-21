@@ -32,7 +32,7 @@ export function readHar(scan: Scan, root: JsonNode) {
       if (group === 'headers') {
         header(scan, value.source, name.source.text)
       } else {
-        const layer = group === 'cookies' ? 'cookie' : group === 'params' ? 'form' : 'url'
+        const layer = group === 'cookies' ? 'cookie' : group === 'params' ? 'har-param' : 'url'
         const s = slice(value.source, 0, undefined, layer)
         readText(scan, s)
         if (group === 'cookies') scan.add(s, 'cookie')
