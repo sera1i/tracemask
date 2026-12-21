@@ -158,7 +158,21 @@ The supplied local read-only static review of PR #5 head `60f3082` was clean wit
 
 The user verified a successful [production deployment](https://tracemask.vercel.app) from main `185a8c7` with the Vite preset, repository root, `npm ci`, `npm run build`, output `dist/web` and no configured environment variables. The live HAR preset yielded seven findings, Restore matched exactly and Clear Session reset the workbench. No DevTools network recording was made during this smoke test.
 
-The earlier Chat 11 offline Chromium run used locally intercepted assets and observed no post-load requests, Storage.setItem calls or IndexedDB opens in those flows. Step 36 static checks do not measure browser traffic or storage writes. The new response headers remain proposed until deployed.
+The earlier Chat 11 offline Chromium run used locally intercepted assets and observed no post-load requests, Storage.setItem calls or IndexedDB opens in those flows. Step 36 static checks do not measure browser traffic or storage writes. The headers were still pending at this point.
+
+### Production headers
+
+[PR #6](https://github.com/sera1i/tracemask/pull/6) merged `aa8e84b` without squashing at `eb21bb0`. [CI 50731467244](https://github.com/sera1i/tracemask/actions/runs/50731467244) passed and [`@codex review`](https://github.com/sera1i/tracemask/pull/6#issuecomment-7902069275) reported no major issues.
+
+The supplied [production check](https://tracemask.vercel.app) after `eb21bb0` recorded the following response. The browser showed zero console or CSP errors. The HAR preset produced seven findings, Restore matched exactly and Clear Session reset the workbench.
+
+```http
+HTTP/2 200
+content-security-policy: default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+permissions-policy: camera=(), microphone=(), geolocation=()
+```
 
 ## 8. Automate
 
@@ -176,6 +190,19 @@ GitHub's [clean Codex review receipt](https://github.com/sera1i/tracemask/pull/4
 
 ### 21 Dec 2026 · Modern Dark/Light + 3D Animated Web UI/UX
 
-Chat 24 on `feat/modern-3d-ui` from `eb21bb0` added an in-memory theme, a projected canvas vault with pause and reduced motion, and responsive controls. The stale file-read regression failed before the Clear Session epoch guard and passed afterward. All 13 web tests passed in the sandbox. Chromium startup and child-process checks were restricted there. The same commands were verified without an adapter in the ordinary Ubuntu terminal. Typecheck, lint, build and build:cli passed, with 351/351 tests across 9 files, performance 4/4 and fuzz 4,000/4,000 at seed `20261220`. A leading CSS comment prevents the first selector from triggering JSON detection. The staged `npm run scan:self` passed: 50 tracked files, 33 reviewed matches, 0 unexpected findings and 0 skips.
+Chat 24 on `feat/modern-3d-ui` from `eb21bb0` added a responsive split workbench and a Dark/Light switch with no storage writes. The zero-dependency 3D `<canvas>` vault responds to pointer movement with parallax and pulses on Sanitize, Restore and Clear Session. It supports reduced motion and pauses when the tab is hidden. The stale file-read regression failed before the Clear Session epoch guard and passed afterward. All 13 web tests passed in the sandbox. Chromium startup and child-process checks were restricted there. The same commands were verified without an adapter in the ordinary Ubuntu terminal. Typecheck, lint, build and build:cli passed, with 351/351 tests across 9 files, performance 4/4 and fuzz 4,000/4,000 at seed `20261220`. A leading CSS comment prevents the first selector from triggering JSON detection. The staged `npm run scan:self` passed: 50 tracked files, 33 reviewed matches, 0 unexpected findings and 0 skips.
 
-The final HTML contained one same-origin module and one same-origin stylesheet, with zero inline scripts, style blocks or style attributes. The local Brave test under the production CSP headers confirmed dark to light switching, a nonzero canvas, no rendered style attributes or CSP warnings, seven synthetic HAR findings, exact restoration, a cleared session and no horizontal overflow at about 375 CSS px. No frame rate was measured or guaranteed. No dependencies, core, CLI or CSP configuration changed. This change was committed locally. No push or deployment.
+The final HTML contained one same-origin module and one same-origin stylesheet, with zero inline scripts, style blocks or style attributes. The local Brave test under the production CSP headers confirmed dark to light switching, a nonzero canvas, no rendered style attributes or CSP warnings, seven synthetic HAR findings, exact restoration, a cleared session and no horizontal overflow at about 375 CSS px. No frame rate was measured or guaranteed. No dependencies, core, CLI or CSP configuration changed.
+
+[PR #7](https://github.com/sera1i/tracemask/pull/7) merged `f61070a` without squashing at `1913e0a`. [CI 50736816221](https://github.com/sera1i/tracemask/actions/runs/50736816221) passed and [`@codex review`](https://github.com/sera1i/tracemask/pull/7#issuecomment-7902820143) reported no major issues.
+
+After deployment of `1913e0a`, the supplied [production check](https://tracemask.vercel.app) confirmed that the 3D vault rendered in Dark Mode with zero console or CSP errors. The HAR preset produced seven findings, Restore matched exactly and Clear Session reset the workbench. `curl -sI` returned the [same response headers](#production-headers), including `style-src 'self'`.
+
+### Reconciliation checks
+
+Chat 25 reconciled the supplied PR #6 and #7 CI, review, production and usage records against local merge history. Only documentation changed.
+
+All eight checks passed across the two environments using npm 11.21.3.
+
+- In the sandbox with Node 22.22.1, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build:cli`, `npm run test:fuzz` and `npm run scan:self` each exited 0. Self-scan covered 50 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
+- The outer Ubuntu terminal passed `npm test` (351/351 across 9 files) and `npm run test:performance` (4/4). Both exited 0. In the sandbox the default suite reached the 65-second command limit (exit 124) and all four performance cases failed (exit 1). The test harness was unchanged.
