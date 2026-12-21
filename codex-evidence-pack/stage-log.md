@@ -171,3 +171,11 @@ The earlier Chat 11 offline Chromium run used locally intercepted assets and obs
 ### 21 Dec 2026 · PR #4 follow-up · [Model rows 12 and 16](model-discipline-log.md)
 
 GitHub's [clean Codex review receipt](https://github.com/sera1i/tracemask/pull/4#issuecomment-7891995969) reports no major issues at `e17e85294e` after the `@codex review` request on [PR #4](https://github.com/sera1i/tracemask/pull/4). Git confirms this tip as the second parent of [merge 8442fdd](https://github.com/sera1i/tracemask/commit/8442fdd). GitHub reported successful verify jobs for [CI 50661992440](https://github.com/sera1i/tracemask/actions/runs/50661992440) and [Scheduled Fuzz 50662552398](https://github.com/sera1i/tracemask/actions/runs/50662552398). Chat 16 backfilled the supplied Stage 4 and 8 usage.
+
+## 9. Modern Workbench UI
+
+### 21 Dec 2026 · Modern Dark/Light + 3D Animated Web UI/UX
+
+Chat 24 on `feat/modern-3d-ui` from `eb21bb0` added an in-memory theme, a projected canvas vault with pause and reduced motion, and responsive controls. The stale file-read regression failed before the Clear Session epoch guard and passed afterward. All 13 web tests passed in the sandbox. Chromium startup and child-process checks were restricted there. The same commands were verified without an adapter in the ordinary Ubuntu terminal. Typecheck, lint, build and build:cli passed, with 351/351 tests across 9 files, performance 4/4 and fuzz 4,000/4,000 at seed `20261220`. A leading CSS comment prevents the first selector from triggering JSON detection. The staged `npm run scan:self` passed: 50 tracked files, 33 reviewed matches, 0 unexpected findings and 0 skips.
+
+The final HTML contained one same-origin module and one same-origin stylesheet, with zero inline scripts, style blocks or style attributes. The local Brave test under the production CSP headers confirmed dark to light switching, a nonzero canvas, no rendered style attributes or CSP warnings, seven synthetic HAR findings, exact restoration, a cleared session and no horizontal overflow at about 375 CSS px. No frame rate was measured or guaranteed. No dependencies, core, CLI or CSP configuration changed. This change was committed locally. No push or deployment.

@@ -1,10 +1,20 @@
-import { Fragment, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { restore, sanitize, type Format, type FormatKind, type SanitizeResult } from '../core/index.js'
 import { presets } from './presets'
+import { VaultScene3D } from './VaultScene3D'
 import './style.css'
+
+const labels = { raw: 'Crash log', env: '.env', json: 'API JSON', har: 'Browser HAR' }
 
 type Success = Extract<SanitizeResult, { ok: true }>
 const icons = {
+  sun: 'M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+  moon: 'M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z',
+  trash: 'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+  pause: 'M8 5v14m8-14v14',
+  play: 'M6 4v16l13-8Z',
+  offline: 'M2 2l20 20M3 8q2-2 4-2.5M12 5q5 0 9 3M6 12q2-2 5-2m-2 6q3-2 6 0m-3 4h.1',
+  memory: 'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
   shield: 'M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6',
   clear: 'M4 10a8 8 0 1 1 1 7M4 4v6h6',
   copy: 'M9 9h12v12H9z M15 6V3H3v12h3',
@@ -70,7 +80,7 @@ function Findings({ result }: { result: Success }) {
           result.findings.findIndex(f => f.detector === kind))?.focus()}>{kind} <strong>{count}</strong></button>)}</div>
       <button onClick={exportVault}><Icon name="lock"/>Export vault</button>
     </div>
-    <div className="scroll">
+    <div className="scroll" tabIndex={0} role="region" aria-label="Finding details">
       <table aria-label="Identity correlation">
         <thead><tr><th>Placeholder ID</th><th>Detector</th><th>Occurrences</th><th>Masked preview</th></tr></thead>
         <tbody>{result.vault.entries.map(({ id, type, occurrences }) =>
@@ -81,6 +91,21 @@ function Findings({ result }: { result: Success }) {
 }
 
 export function App() {
+  const [dark, setDark] = useState(() => typeof window !== 'undefined' &&
+    (window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false))
+  const theme = dark ? 'dark' : 'light'
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    return () => { delete document.documentElement.dataset.theme }
+  }, [theme])
+  const [paused, setPaused] = useState(false)
+  const [pulse, setPulse] = useState(0)
+  const [downloaded, setDownloaded] = useState(false)
+  useEffect(() => {
+    if (!downloaded) return
+    const timer = setTimeout(() => setDownloaded(false), 2200)
+    return () => clearTimeout(timer)
+  }, [downloaded])
   const [input, setInput] = useState(presets.raw.text)
   const [format, setFormat] = useState<FormatKind>('raw')
   const [result, setResult] = useState<SanitizeResult | null>(() => sanitize(input, { format: 'raw' }))
@@ -100,6 +125,7 @@ export function App() {
   const error = fileError || (output && !output.ok ? output.code : '')
 
   function replace(value: string, mode: FormatKind, run = false) {
+    setDownloaded(false)
     epoch.current++
     setBusy(false)
     setInput(value)
@@ -113,6 +139,7 @@ export function App() {
   }
 
   async function read(file: File) {
+    setDownloaded(false)
     const ticket = ++epoch.current
     setBusy(true)
     setFileError('')
@@ -133,6 +160,7 @@ export function App() {
         replace(value, ext === 'har' || ext === 'json' || ext === 'env' ? ext : 'auto')
       }
     } catch {
+      if (ticket !== epoch.current) return
       setFileError(returning ? 'INVALID_VAULT' : 'Cannot read file as UTF-8')
     } finally {
       if (ticket === epoch.current) setBusy(false)
@@ -140,38 +168,69 @@ export function App() {
   }
 
   function switchMode(next: boolean) {
+    setDownloaded(false)
     if (!next) setUploaded(undefined)
     setReturning(next)
     setRestored(undefined)
     setFileError('')
   }
 
-  return <>
-    <header><div className="wrap">
-      <h1><Icon name="shield"/>TraceMask</h1>
-      <span className="privacy">100% Client-Side · Zero Network Calls · In-Memory Vault Only</span>
-      <button onClick={() => replace('', 'auto')}><Icon name="clear"/>Clear session</button>
-    </div></header>
+  function run() {
+    setPulse(n => n + 1)
+    if (returning) setRestored(restore(source, vault))
+    else replace(input, format, true)
+  }
+
+  return <div data-theme={theme}>
+    <header>
+      <div className="top"><div className="wrap">
+        <div className="brand"><Icon name="shield"/>TraceMask</div>
+        <button className="theme" aria-label="Dark mode" aria-pressed={dark}
+          title={dark ? 'Use light mode' : 'Use dark mode'} onClick={() => setDark(!dark)}>
+          <Icon name="sun"/><Icon name="moon"/>
+        </button>
+        <button className="clear" onClick={() => {
+          replace('', 'auto')
+          setPulse(n => n + 1)
+        }}><Icon name="trash"/>Clear session</button>
+      </div></div>
+      <div className="hero wrap">
+        <div>
+          <h1>Privacy workbench</h1>
+          <p>Mask secrets before sharing logs. Restore them locally with your vault.</p>
+          <div className="privacy">
+            <span><Icon name="offline"/>Zero Network</span>
+            <span><Icon name="memory"/>Zero Storage</span>
+            <span><Icon name="lock"/>CSP Locked</span>
+          </div>
+        </div>
+        <div className="scene">
+          <VaultScene3D dark={dark} paused={paused} pulse={pulse}/>
+          <button aria-label={paused ? 'Resume animation' : 'Pause animation'}
+            onClick={() => setPaused(!paused)}><Icon name={paused ? 'play' : 'pause'}/></button>
+        </div>
+      </div>
+    </header>
     <main className="wrap">
-      <nav aria-label="Workbench">
-        <button disabled={busy} aria-pressed={!returning} onClick={() => switchMode(false)}><Icon name="shield"/>Sanitize</button>
-        <button disabled={busy} aria-pressed={returning} onClick={() => switchMode(true)}><Icon name="clear"/>Restore</button>
-        <span><Icon name="lock"/>{returning && uploaded === false ? 'Load a valid vault' : returning && uploaded !== undefined ? 'Uploaded vault' :
-          clean ? clean.vault.entries.length + ' identities in memory' : 'Vault empty'}</span>
-      </nav>
-      {!returning ? <section className="presets">
-        <h2>Synthetic presets</h2>
-        <div>{(Object.keys(presets) as Format[]).map(key =>
-          <button key={key} aria-pressed={format === key && input === presets[key].text}
-            onClick={() => replace(presets[key].text, key, true)}>
-            <Icon name={key}/>{presets[key].title}
-          </button>)}</div>
-      </section> : <p>Paste the edited snippet with its original placeholders. Use only a trusted, matching vault.</p>}
+      <div className="toolbar">
+        <nav aria-label="Workbench">
+          <button disabled={busy} aria-pressed={!returning} onClick={() => switchMode(false)}><Icon name="shield"/>Sanitize</button>
+          <button disabled={busy} aria-pressed={returning} onClick={() => switchMode(true)}><Icon name="clear"/>Restore</button>
+        </nav>
+        {!returning ? <section className="presets">
+          <h2>Synthetic presets</h2>
+          <div>{(Object.keys(presets) as Format[]).map(key =>
+            <button key={key} title={presets[key].title} aria-pressed={format === key && input === presets[key].text}
+              onClick={() => replace(presets[key].text, key, true)}>
+              <Icon name={key}/>{labels[key]}
+            </button>)}</div>
+        </section> : <p>Paste the edited snippet with its original placeholders. Use only a trusted, matching vault.</p>}
+      </div>
       {error && <p id="failure" role="alert">{error} · No output released. Check the format, input and matching vault.</p>}
       <div className="panes">
         <section className="panel">
           <div className="bar">
-            <h2><label htmlFor="source">{returning ? 'Edited snippet' : 'Input'}</label></h2>
+            <h2><Icon name="raw"/><label htmlFor="source">{returning ? 'Edited snippet' : 'Input'}</label></h2>
             {!returning && <label>Format <select value={format} disabled={busy}
               onChange={e => replace(input, e.target.value as FormatKind)}>
               {['auto','raw','env','json','har'].map(f => <option key={f} value={f}>{f}</option>)}
@@ -199,17 +258,20 @@ export function App() {
           <div className="bar foot">
             <span>{source.length.toLocaleString()} characters</span>
             <button className="primary" disabled={busy || !source || (returning && (!vault || !!fileError))}
-              onClick={() => returning ? setRestored(restore(source, vault)) : replace(input, format, true)}>
+              onClick={run}>
               <Icon name={returning ? 'clear' : 'shield'}/>{returning ? 'Restore' : 'Sanitize'}</button>
           </div>
         </section>
         <section className="panel">
           <div className="bar">
-            <h2>{returning ? 'Restored output' : 'Sanitized output'}</h2>
-            <Copy text={text}/>
-            {!returning && <button disabled={!clean} onClick={() => clean &&
-              download(clean.text, 'sanitized.' + (clean.vault.format === 'raw' ? 'txt' : clean.vault.format))}>
-              <Icon name="download"/>Download</button>}
+            <h2><Icon name="shield"/>{returning ? 'Restored output' : 'Sanitized output'}</h2>
+            <Copy key={String(returning) + String(text !== undefined)} text={text}/>
+            {!returning && <button aria-live="polite" disabled={!clean} onClick={() => {
+              if (!clean) return
+              download(clean.text, 'sanitized.' + (clean.vault.format === 'raw' ? 'txt' : clean.vault.format))
+              setDownloaded(true)
+            }}>
+              <Icon name="download"/>{downloaded ? 'Download started' : 'Download'}</button>}
           </div>
           <pre tabIndex={0} aria-label="Output">{!returning && clean ? <Highlight result={clean}/> :
             text ?? <span>Output will appear here</span>}</pre>
@@ -220,10 +282,14 @@ export function App() {
           </div>
         </section>
       </div>
+      <div className="vault" role="status">
+        <span><Icon name="lock"/>{returning && uploaded === false ? 'Load a valid vault' : returning && uploaded !== undefined ? 'Uploaded vault' :
+          clean ? clean.vault.entries.length + ' identities in memory' : 'Vault empty'}</span>
+      </div>
       {!returning && clean && <>
         {!!clean.skipped.length && <p role="alert">{clean.skipped.length} opaque bodies skipped. Review before sharing.</p>}
         <Findings result={clean}/>
       </>}
     </main>
-  </>
+  </div>
 }
