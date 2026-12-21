@@ -1,6 +1,6 @@
 # TraceMask · Codex evidence index
 
-Solo GeeksforGeeks × OpenAI Build with Codex challenge. Workshop 19 Dec 2026. Target submission 16 Jan 2027, estimated deadline 19 Jan 2027 per kickoff brief. Stages 1 and 2 cover the [domain contract](../docs/01-understand.md) and [technical plan](../docs/02-plan.md).
+Solo GeeksforGeeks × OpenAI Build with Codex challenge. Workshop 19 Dec 2026. Stages 1 and 2 cover the [domain contract](../docs/01-understand.md) and [technical plan](../docs/02-plan.md).
 
 | Judging area | Points | Where to look |
 | --- | ---: | --- |
@@ -34,7 +34,3 @@ Local Git supplies the first parent (base), second parent (reviewed head) and me
 - PR #5 passed CI at `4fb2e19` [50667640151](https://github.com/sera1i/tracemask/actions/runs/50667640151), `8978c73` [50668591940](https://github.com/sera1i/tracemask/actions/runs/50668591940), `57366a5` [50673954079](https://github.com/sera1i/tracemask/actions/runs/50673954079) and `60f3082` [50726552098](https://github.com/sera1i/tracemask/actions/runs/50726552098).
 - PR #6 passed [CI 50731467244](https://github.com/sera1i/tracemask/actions/runs/50731467244).
 - PR #7 passed [CI 50736816221](https://github.com/sera1i/tracemask/actions/runs/50736816221).
-
-## Submission preparation
-
-Combine the index, logs, benchmarks and selected excerpts into one self-contained Markdown file or PDF. Convert relative links to anchors or public permalinks, review privacy and verify the final size stays within 10,000,000 bytes. Assembly and upload remain pending.

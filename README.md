@@ -10,7 +10,7 @@ TraceMask replaces sensitive values in debugging material with reversible placeh
 2. Presets sanitize automatically. For your own text, select **Sanitize**. The HAR example has seven findings. Compare the request and response to see repeated identities.
 3. Switch to **Restore** and run it against the unchanged sanitized text. The in-memory vault restores the original exactly. **Clear session** resets the editors, results and vault. It cannot remove downloaded files or clipboard copies.
 
-The 3D Vault Workbench includes a zero-dependency canvas scene and a Dark/Light switch that keeps your choice in memory. The React workbench processes text locally without uploading inputs or mappings. Vault export is optional and **contains plaintext originals**. Keep it private and use only a trusted matching vault.
+The 3D Vault Workbench includes a zero-dependency canvas scene and a Dark/Light switch that keeps your choice in memory. The React workbench processes text locally without sending inputs or mappings off-device. Vault export is optional and **contains plaintext originals**. Keep it private and use only a trusted matching vault.
 
 ## Run locally
 
