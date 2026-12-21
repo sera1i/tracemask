@@ -58,6 +58,7 @@ it('keeps the web source free of network, persistence and remote asset reference
   for (const path of ['index.html', ...files]) {
     const source = readFileSync(path, 'utf8')
     expect(/\b(?:fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB)/i.test(source), path).toBe(false)
+    expect(/document\s*\.\s*cookie|\.style\s*[.[]|\bstyle\s*=/i.test(source), path).toBe(false)
     expect(/<(?:link|script)\b[^>]*\b(?:href|src)\s*=\s*["']?\s*(?:https?:)?\/\//i.test(source), path).toBe(false)
   }
 })
