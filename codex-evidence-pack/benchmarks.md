@@ -29,22 +29,9 @@ With the locked TDD suite, both arms passed 297/297 after one fix cycle. Low use
 
 One run per arm with a fixed suite leaves open how well each effort level finds defects beyond the supplied cases.
 
-# Benchmark #2 · Blind Defect Audit — `low` vs `high` without Test Oracle
+# Benchmark #2 · Blind static audit
 
-Both arms reviewed the same history-free, test-free export of the public [bench/audit-target snapshot](https://github.com/sera1i/tracemask/commit/1d5a218). Neither arm executed code. The seeding session separately compared eight triggers and eight controls against the parent, using component simulation for the web cases. The mutation diff and session reports were checked after the blind reviews. Only the unseeded findings were considered for fixes on merged main (`8442fdd`).
-
-## Ground-truth answer key
-
-| ID | Class | Seeded change and observable failure |
-| --- | --- | --- |
-| D1 | Mapping | `text.ts` applies form decoding to URL values, merging literal plus and encoded space identities. |
-| D2 | Mapping | `scan.ts` strips a leading UTF-8 BOM, shifting offsets and losing the original prefix. |
-| D3 | Overlap | `candidates.ts` ties `bearer` with provider keys, letting lexical order demote a GitHub key. |
-| D4 | Overlap | `candidates.ts` includes the previous cell in the coverage check, rejecting touching half-open spans. |
-| D5 | Restore | `restore.ts` trims both snapshots before comparison, dropping trailing whitespace edits. |
-| D6 | Restore | `restore.ts` counts duplicate raw spellings separately and rejects unambiguous edits. |
-| D7 | Privacy | `App.tsx` conditionally clears the edited snippet, leaving it available after reset. |
-| D8 | Privacy | `App.tsx` hides the opaque-body warning when the same archive also has findings. |
+Both arms reviewed a history-free, test-free export of [bench/audit-target](https://github.com/sera1i/tracemask/commit/1d5a218) at `1d5a218`, a separate child of main `8442fdd`. Neither arm executed code. The reports were compared with ground truth after review. Only unseeded findings were considered for the production branch.
 
 ## Results
 
@@ -59,23 +46,25 @@ Both arms reviewed the same history-free, test-free export of the public [bench/
 | Input (+ cached) | 43,295 (+ 107,402 cached) | 49,743 (+ 255,877 cached) |
 | Output (reasoning) | 3,178 (93) | 6,575 (2,690) |
 
-## Unseeded findings on main
+## From review to main
 
-Four shared reports, one unique to A and five unique to B give ten distinct findings. Nine fixes ship together on `fix/bench2-hardening` with [regression tests](../tests/bench2-audit-regressions.test.ts).
-
-| # | Found by | Finding | Hardening disposition |
-| --- | --- | --- | --- |
-| 3 | Both | Binary skip ends used byte counts | Fixed. Count UTF-16 units after UTF-8 decoding with replacement for malformed binary bytes. |
-| 4 | Both | Short raw API key headers escaped detection | Fixed. Accept both header spellings case-insensitively. |
-| 6 | Both | Apostrophes exposed raw URL credential suffixes | Fixed. Keep internal apostrophes and preserve paired outer quotes. |
-| 8 | Both | Moving a HAR parameter into encoded form text could introduce another parameter | Fixed. A distinct parameter layer makes restore reject the move. |
-| 7 | A only | A rejected dotted prefix consumed a valid JWT | Fixed. Check overlapping candidate starts. |
-| 1 | B only | Colliding output paths could publish a plaintext vault | Fixed. Compare resolved paths and canonical parents, then exclusively create the sanitized file first. |
-| 2 | B only | Explicit paths followed directory symlinks | Fixed. Inspect each operand component before walking. |
-| 5 | B only | A log label consumed a following sensitive assignment | Fixed. Scan labels independently of bounded payload checks. |
-| 9 | B only | Raw authorization payloads could restore in ordinary text | Fixed. Route them through the restricted header context. |
-| 10 | B only | Bracketed IPv6 placeholders fail URL parsing | Deferred. Locked contract case 05 requires `[TM_IPV6_01]` in the authority. A valid host representation needs a coordinated contract change. |
+Four shared unseeded findings plus one unique to low and five unique to high give ten distinct cases. Low confirmed 8 + 4 + 1 = 13 and high confirmed 8 + 4 + 5 = 17. Nine [regressions](../tests/bench2-audit-regressions.test.ts) failed on clean `8442fdd` before hardening. PR #5 merged those fixes and subsequent review changes at `185a8c7`. One IPv6 representation change remains deferred because it conflicts with the locked contract.
 
 ## Comparison
 
-With the visible Benchmark #1 oracle, low saved about 35% of total tokens at 297/297 parity. In the blind audit, high spent 21.2% more total tokens and 28.9× as many reasoning tokens. Seeded recall tied. High found more unseeded issues across multi-step file handling and privacy boundaries, while low alone caught the dotted JWT miss. These are single paired runs. Usage comes from the supplied records. No independent clean-control score or audit durations were supplied.
+Low used 35.4% fewer total tokens in B1 relative to high. In B2, high used 21.2% more total tokens relative to low and 28.9 times the reasoning tokens. Seeded recall tied. Each comparison covers one run per arm. Usage comes from supplied records. Audit durations and an independent clean-control score were unavailable.
+
+## Merge and workflow record
+
+Local Git supplies the first parent (base), second parent (reviewed head) and merge. Workflow results come from the recorded GitHub checks and supplied receipts. No run IDs were supplied for PRs #1–#3.
+
+| PR | Base | Head | Merge |
+| --- | --- | --- | --- |
+| [#1 Core](https://github.com/sera1i/tracemask/pull/1) | `7266e8f` | `4ad6ba5` | `d2c06a9` |
+| [#2 CLI](https://github.com/sera1i/tracemask/pull/2) | `d2c06a9` | `3f60a0b` | `79d7443` |
+| [#3 Workbench](https://github.com/sera1i/tracemask/pull/3) | `79d7443` | `a979550` | `99a4936` |
+| [#4 Automation](https://github.com/sera1i/tracemask/pull/4) | `99a4936` | `e17e852` | `8442fdd` |
+| [#5 Audit hardening](https://github.com/sera1i/tracemask/pull/5) | `8442fdd` | `60f3082` | `185a8c7` |
+
+- PR #4 follow-up passed CI [50661992440](https://github.com/sera1i/tracemask/actions/runs/50661992440) and Scheduled Fuzz [50662552398](https://github.com/sera1i/tracemask/actions/runs/50662552398).
+- PR #5 passed CI at `4fb2e19` [50667640151](https://github.com/sera1i/tracemask/actions/runs/50667640151), `8978c73` [50668591940](https://github.com/sera1i/tracemask/actions/runs/50668591940), `57366a5` [50673954079](https://github.com/sera1i/tracemask/actions/runs/50673954079) and `60f3082` [50726552098](https://github.com/sera1i/tracemask/actions/runs/50726552098).
