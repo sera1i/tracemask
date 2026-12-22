@@ -210,3 +210,45 @@ All eight checks passed across the two environments using npm 11.21.3.
 ### Public documentation cleanup
 
 Chat 26 checked the PR #6 and #7 merge parents and both benchmark branch tips against local Git. The recorded usage, CI, review and production results matched the supplied records. The documentation diff covered the two READMEs and both logs. No new runtime or production results were collected in this session.
+
+[PR #8](https://github.com/sera1i/tracemask/pull/8) reconciled PR #6–#7 evidence and removed internal author-only notes from public documentation. Commits `612efe4` and `978c095` merged without squashing at `3e9fafc`. [CI 50744274285](https://github.com/sera1i/tracemask/actions/runs/50744274285) passed. [`@codex review`](https://github.com/sera1i/tracemask/pull/8#issuecomment-7903941374) reported no issues.
+
+## 10. Live Secret Interceptor
+
+### Chat 27 · PR #9
+
+[PR #9](https://github.com/sera1i/tracemask/pull/9) merged `d14c981` (`d14c981539a00795724e0f8cc6cdc83b0292274d`) without squashing at `0d23dd8`. [CI 51025541668](https://github.com/sera1i/tracemask/actions/runs/51025541668) passed. The `@codex review` verdict was “Didn't find any major issues.”
+
+In `src/web/VaultScene3D.tsx`, the interactive **Live Secret Interceptor** replaced the wireframe polyhedron and starfield. A shield gate protects originals in a local vault pocket. A theft attempt triggers a `BLOCKED` ripple at the shield. The thief catches and releases a `MASKED` decoy capsule. Sanitize, Restore and Clear Session trigger distinct effects. The scene supports pointer parallax, a static reduced-motion fallback and automatic pause in hidden tabs. The `<canvas>` added no runtime dependencies, browser storage writes or inline scripts or styles. Tests passed 351/351 across 9 files and `scan:self` was clean across 51 tracked files.
+
+The supplied production check after `0d23dd8` temporarily disabled reduced-motion emulation. It confirmed the shield impact, decoy capture and release, Sanitize beam and Clear Session packet dissolution. The brief upward Restore pulse was inconclusive visually. The synthetic HAR produced 7 findings, Restore reproduced the input exactly and Clear Session emptied the vault. There were no console or CSP errors. Mobile coverage was a 360px browser viewport without a physical Android handset test.
+
+### Chat 28 · Read-only reduced-motion review
+
+Session `01a29d3a-20f8-7e01-9f93-536c53c812e0` changed no files. Under `prefers-reduced-motion: reduce`, the scene permanently blocked `requestAnimationFrame` and `src/web/style.css` hid Play/Pause. The control in `src/web/App.tsx` reflected manual intent instead of effective playback. Legacy `MediaQueryList` listeners lacked a fallback. Without `ResizeObserver`, a canvas initialized at zero size could remain stuck.
+
+### Chat 29 · PR #10
+
+[PR #10](https://github.com/sera1i/tracemask/pull/10) merged `7f70c07` (`7f70c07a2e454e91bbcc7295b704428d1fcb451a`) without squashing at `0bd80bf` (`0bd80bf29457cfe7255e98c89967dadd85c22b8e`). [CI 51034048376](https://github.com/sera1i/tracemask/actions/runs/51034048376) passed. The `@codex review` verdict was “Didn't find any major issues.”
+
+The four changed files were `src/web/App.tsx`, `src/web/VaultScene3D.tsx`, `src/web/style.css` and `tests/web.ui.test.ts`. Reduced-motion visitors start with a static scene and visible Play button. Play overrides reduced motion and Pause stops animation. Manual choices persist across OS preference changes. The scene supports legacy `addListener`/`removeListener` and recovers from zero size without `ResizeObserver`. The expanded suite passed 355/355 tests across 9 files. Chromium covered both motion preferences at 360px and 1440px.
+
+Vercel Preview confirmed that manual Pause survived a switch to normal motion and manual Play survived switching back to reduced motion. The synthetic HAR produced 7 findings, Restore matched exactly and Clear Session emptied the vault. No console or CSP errors occurred.
+
+### Production after PR #10
+
+The supplied [live check](https://tracemask.vercel.app) after `0bd80bf` matched deployed asset hashes to the local build and recorded these response headers.
+
+```
+HTTP/2 200
+content-security-policy: default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+```
+
+Under reduced motion the scene started still with Play visible. Play animated both `BLOCKED` and `MASKED` loops. Pause returned the scene to static. The synthetic HAR yielded 7 findings, Restore reproduced the input exactly and Clear Session emptied the vault. Console and CSP errors totaled zero.
+
+### Documentation checks
+
+Chat 30 reconciled PRs #8–#10 against local Git history and supplied review, CI, production and usage records. Only the two READMEs and both logs changed. With Node 22.22.1 and npm 11.21.3, typecheck, lint, build and build:cli passed. The local suite passed 355/355 tests across 9 files, performance passed 4/4 and fuzz passed 4,000/4,000 at seed `20261220`. The local self-scan covered 51 tracked files with no unexpected findings.
