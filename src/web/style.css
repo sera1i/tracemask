@@ -94,9 +94,9 @@ p { color: var(--muted) }
   border-radius: 20px; background: var(--surface); border: 1px solid var(--line);
 }
 .privacy svg { width: 15px; color: var(--green) }
-.scene { width: 47%; height: clamp(208px, 18vw, 258px); position: relative; flex: none }
+.scene { width: 47%; height: clamp(208px, 18vw, 258px); display: grid; grid-template: 100% / minmax(0, 1fr) auto; gap: 6px; flex: none }
 canvas { display: block; width: 100%; height: 100% }
-.scene button { position: absolute; right: 0; bottom: 14px; min-height: 30px; padding: 6px; border-radius: 50% }
+.scene button { align-self: end; margin-bottom: 14px; min-height: 30px; padding: 6px; border-radius: 50% }
 .toolbar { margin: 22px 0 18px; justify-content: space-between; gap: 16px }
 nav { padding: 4px; gap: 3px; border-radius: 13px; border: 1px solid var(--line); background: var(--editor) }
 nav button { background: transparent; border-color: transparent; padding-inline: 20px; color: var(--muted); font-size: 14px }
@@ -154,9 +154,6 @@ td:last-child { letter-spacing: 2px; color: var(--muted) }
   @media (hover: hover) {
     .panes .panel:hover:not(:focus-within) { transform: translateY(-2px) rotateX(.55deg); border-color: var(--edge) }
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scene button { display: none }
 }
 @media (max-width: 1050px) {
   .bar { padding-inline: 11px; gap: 6px }
