@@ -158,7 +158,7 @@ it('ignores a file read that rejects after Clear session', async () => {
 
 it.each([true, false])('mounts and releases the vault canvas with context=%s', available => {
   const { root, doc, media } = host()
-  const frame = vi.fn(() => 17)
+  const frame = vi.fn<(tick: FrameRequestCallback) => number>(() => 17)
   const cancel = vi.fn()
   vi.stubGlobal('requestAnimationFrame', frame)
   vi.stubGlobal('cancelAnimationFrame', cancel)
@@ -167,15 +167,26 @@ it.each([true, false])('mounts and releases the vault canvas with context=%s', a
     setAttribute: vi.fn(), getContext: vi.fn(),
   })
   const clearRect = vi.fn()
+  const fillText = vi.fn()
+  const disconnect = vi.fn()
+  const observe = vi.fn()
+  vi.stubGlobal('ResizeObserver', class { observe = observe; disconnect = disconnect })
+  const remove = vi.spyOn(canvas, 'removeEventListener')
   const noop = () => undefined
   canvas.getContext.mockReturnValue(available ? {
-    canvas, clearRect, save: noop, restore: noop, translate: noop, scale: noop,
+    canvas, clearRect, fillText, transform: noop, rotate: noop, roundRect: noop, clip: noop,
+    createLinearGradient: () => ({ addColorStop: noop }), save: noop, restore: noop, translate: noop, scale: noop,
     createRadialGradient: () => ({ addColorStop: noop }), fillRect: noop,
     beginPath: noop, moveTo: noop, lineTo: noop, closePath: noop, fill: noop, stroke: noop, arc: noop,
   } : null)
   Object.assign(doc, { createElement: () => canvas })
   act(() => root.render(createElement(VaultScene3D, { dark: true, pulse: 0, paused: false })))
   expect(canvas.getContext).toHaveBeenCalledWith('2d')
+  expect(canvas.setAttribute).not.toHaveBeenCalledWith('style', expect.anything())
+  if (available) {
+    expect(observe).toHaveBeenCalledWith(canvas)
+    expect(fillText.mock.calls.map(call => call[0])).toEqual(expect.arrayContaining(['BLOCKED', 'TM_01', 'LOCAL VAULT']))
+  }
   expect(clearRect).toHaveBeenCalledTimes(available ? 1 : 0)
   expect(frame).not.toHaveBeenCalled()
   media.matches = false
@@ -186,8 +197,25 @@ it.each([true, false])('mounts and releases the vault canvas with context=%s', a
   if (available) expect(cancel).toHaveBeenCalledWith(17)
   doc.hidden = false
   doc.dispatchEvent(new Event('visibilitychange'))
+  if (available) {
+    fillText.mockClear()
+    const start = performance.now()
+    for (let i = 1; i <= 100; i++) frame.mock.calls.at(-1)![0](start + i * 50)
+    expect(fillText.mock.calls.some(call => call[0] === 'MASKED')).toBe(true)
+    act(() => root.render(createElement(VaultScene3D, { dark: false, pulse: 0, paused: true })))
+    frame.mockClear()
+    doc.dispatchEvent(new Event('visibilitychange'))
+    expect(frame).not.toHaveBeenCalled()
+    act(() => root.render(createElement(VaultScene3D, { dark: false, pulse: 1, action: 'sanitize', paused: false })))
+  }
   cancel.mockClear()
+  disconnect.mockClear()
+  remove.mockClear()
   act(() => root.unmount())
+  if (available) {
+    expect(disconnect).toHaveBeenCalled()
+    for (const event of ['pointermove', 'pointerleave']) expect(remove).toHaveBeenCalledWith(event, expect.any(Function))
+  }
   if (available) expect(cancel).toHaveBeenCalledWith(17)
   frame.mockClear()
   media.dispatchEvent(new Event('change'))
