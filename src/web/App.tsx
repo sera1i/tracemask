@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { restore, sanitize, type Format, type FormatKind, type SanitizeResult } from '../core/index.js'
 import { presets } from './presets'
-import { VaultScene3D, type SceneAction } from './VaultScene3D'
+import { useReducedMotion, VaultScene3D, type SceneAction } from './VaultScene3D'
 import './style.css'
 
 const labels = { raw: 'Crash log', env: '.env', json: 'API JSON', har: 'Browser HAR' }
@@ -98,7 +98,9 @@ export function App() {
     document.documentElement.dataset.theme = theme
     return () => { delete document.documentElement.dataset.theme }
   }, [theme])
-  const [paused, setPaused] = useState(false)
+  const [playback, setPlayback] = useState<'auto' | 'playing' | 'paused'>('auto')
+  const prefersReducedMotion = useReducedMotion(playback === 'auto')
+  const paused = playback === 'auto' ? prefersReducedMotion : playback === 'paused'
   const [scene, setScene] = useState<{ pulse: number, action: SceneAction }>({ pulse: 0, action: 'sanitize' })
   function reactTo(action: SceneAction) {
     setScene(({ pulse }) => ({ pulse: pulse + 1, action }))
@@ -209,8 +211,8 @@ export function App() {
         </div>
         <div className="scene">
           <VaultScene3D dark={dark} paused={paused} {...scene}/>
-          <button aria-label={paused ? 'Resume animation' : 'Pause animation'}
-            onClick={() => setPaused(!paused)}><Icon name={paused ? 'play' : 'pause'}/></button>
+          <button aria-label={paused ? 'Play animation' : 'Pause animation'} aria-pressed={!paused}
+            onClick={() => setPlayback(paused ? 'playing' : 'paused')}><Icon name={paused ? 'play' : 'pause'}/></button>
         </div>
       </div>
     </header>
