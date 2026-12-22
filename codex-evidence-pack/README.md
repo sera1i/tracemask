@@ -15,6 +15,7 @@ Solo GeeksforGeeks × OpenAI Build with Codex challenge. Workshop 19 Dec 2026. S
 - **B1** started at `9a739da`. Both `bench/core-light` (`c146bcf`) and `feat/core-engine` (`839aebc`) reached 297/297. Low used 35.4% fewer total tokens. The selected high arm continued through review before PR #1 merged.
 - **B2** used a separate `bench/audit-target` snapshot (`1d5a218`) from `8442fdd`. Both arms found 8/8 seeded cases. High found 17 total and low found 13. PR #5 started from clean `8442fdd` and merged nine unseeded fixes with regressions.
 - **Production** through [PRs #1–#10](#merge-and-workflow-record) at `0bd80bf` features **Live Secret Interceptor**. In this interactive, dependency-free `<canvas>` scene, a shield intercepts theft attempts and the thief catches only masked decoys. Reduced motion starts the scene still, with **Play** available to override it. Dark/Light mode stays in memory with no browser storage writes. See the [strict CSP and playback checks](stage-log.md#production-after-pr-10).
+- **PR #7 history** at `1913e0a` includes the [verified response headers](stage-log.md#production-headers) and the [3D Vault Workbench](stage-log.md#9-modern-workbench-ui).
 - **Local verification** passed 355/355 tests across 9 files. `scan:self` checked 51 tracked files with no unexpected findings.
 
 ## Merge and workflow record

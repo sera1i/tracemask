@@ -252,3 +252,9 @@ Under reduced motion the scene started still with Play visible. Play animated bo
 ### Documentation checks
 
 Chat 30 reconciled PRs #8–#10 against local Git history and supplied review, CI, production and usage records. Only the two READMEs and both logs changed. With Node 22.22.1 and npm 11.21.3, typecheck, lint, build and build:cli passed. The local suite passed 355/355 tests across 9 files, performance passed 4/4 and fuzz passed 4,000/4,000 at seed `20261220`. The local self-scan covered 51 tracked files with no unexpected findings.
+
+### Metadata audit
+
+Chat 31 reviewed all four files in `0bd80bf..486bce3`, restored Chat 26 from `978c095` and reinstated two PR #7 links in the evidence README. No other recorded session metadata, commit hashes or external URLs were lost. Chat 30 uses the supplied final counts for `486bce3`.
+
+Typecheck, lint, build and build:cli passed. All 355 tests across 9 files passed, along with 4 performance cases and 4,000 fuzz cases at seed `20261220`. Self-scan covered 51 tracked files with 33 reviewed matches, zero unexpected findings and zero skips.
