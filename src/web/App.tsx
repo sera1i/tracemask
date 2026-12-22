@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { restore, sanitize, type Format, type FormatKind, type SanitizeResult } from '../core/index.js'
 import { presets } from './presets'
-import { VaultScene3D } from './VaultScene3D'
+import { VaultScene3D, type SceneAction } from './VaultScene3D'
 import './style.css'
 
 const labels = { raw: 'Crash log', env: '.env', json: 'API JSON', har: 'Browser HAR' }
@@ -99,7 +99,10 @@ export function App() {
     return () => { delete document.documentElement.dataset.theme }
   }, [theme])
   const [paused, setPaused] = useState(false)
-  const [pulse, setPulse] = useState(0)
+  const [scene, setScene] = useState<{ pulse: number, action: SceneAction }>({ pulse: 0, action: 'sanitize' })
+  function reactTo(action: SceneAction) {
+    setScene(({ pulse }) => ({ pulse: pulse + 1, action }))
+  }
   const [downloaded, setDownloaded] = useState(false)
   useEffect(() => {
     if (!downloaded) return
@@ -176,7 +179,7 @@ export function App() {
   }
 
   function run() {
-    setPulse(n => n + 1)
+    reactTo(returning ? 'restore' : 'sanitize')
     if (returning) setRestored(restore(source, vault))
     else replace(input, format, true)
   }
@@ -191,7 +194,7 @@ export function App() {
         </button>
         <button className="clear" onClick={() => {
           replace('', 'auto')
-          setPulse(n => n + 1)
+          reactTo('clear')
         }}><Icon name="trash"/>Clear session</button>
       </div></div>
       <div className="hero wrap">
@@ -205,7 +208,7 @@ export function App() {
           </div>
         </div>
         <div className="scene">
-          <VaultScene3D dark={dark} paused={paused} pulse={pulse}/>
+          <VaultScene3D dark={dark} paused={paused} {...scene}/>
           <button aria-label={paused ? 'Resume animation' : 'Pause animation'}
             onClick={() => setPaused(!paused)}><Icon name={paused ? 'play' : 'pause'}/></button>
         </div>

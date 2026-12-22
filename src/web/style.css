@@ -94,12 +94,7 @@ p { color: var(--muted) }
   border-radius: 20px; background: var(--surface); border: 1px solid var(--line);
 }
 .privacy svg { width: 15px; color: var(--green) }
-.scene { width: 47%; height: 204px; position: relative; flex: none }
-.scene::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(var(--edge) .85px, transparent 1px) center / 16px 16px;
-  mask-image: radial-gradient(ellipse, #0009, transparent 75%);
-}
+.scene { width: 47%; height: clamp(208px, 18vw, 258px); position: relative; flex: none }
 canvas { display: block; width: 100%; height: 100% }
 .scene button { position: absolute; right: 0; bottom: 14px; min-height: 30px; padding: 6px; border-radius: 50% }
 .toolbar { margin: 22px 0 18px; justify-content: space-between; gap: 16px }
@@ -166,17 +161,19 @@ td:last-child { letter-spacing: 2px; color: var(--muted) }
 @media (max-width: 1050px) {
   .bar { padding-inline: 11px; gap: 6px }
   button { padding-inline: 9px }
-  .scene { width: 40% }
+  .scene { width: 46% }
   .presets h2 { font-size: 10px }
 }
 @media (max-width: 850px) {
   .panes { grid-template-columns: minmax(0, 1fr); gap: 16px }
-  .hero { position: relative; display: block }
-  .hero > :first-child { padding-right: 30% }
-  .scene { position: absolute; width: 32%; right: 0; top: 0; height: 100% }
   .toolbar { margin-top: 16px }
   textarea, pre { height: 265px; padding: 14px }
   textarea { font-size: 16px }
+}
+@media (max-width: 760px) {
+  .hero { display: block }
+  .hero > :first-child { padding: 20px 0 0 }
+  .scene { width: 100%; height: clamp(184px, 52vw, 224px) }
 }
 @media (max-width: 620px) {
   .wrap { width: 94% }
@@ -185,11 +182,9 @@ td:last-child { letter-spacing: 2px; color: var(--muted) }
   .brand svg { width: 25px }
   .theme svg { width: 27px }
   .clear { font-size: 12px; gap: 5px; padding-inline: 6px }
-  .hero > :first-child { padding: 20px 0 0 }
   .hero p { font-size: 14px; margin-bottom: 12px }
   .privacy { gap: 4px }
   .privacy span { font-size: 11px; padding: 4px 6px; gap: 4px }
-  .scene { position: relative; width: 100%; height: 124px }
   nav, .presets, .presets div, .bar h2 { width: 100% }
   nav button { flex: 1; padding-inline: 6px }
   .presets div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
