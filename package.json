@@ -3,8 +3,12 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "engines": { "node": ">=22.0.0" },
-  "bin": { "tracemask": "dist-cli/cli/index.js" },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "tracemask": "dist-cli/cli/index.js"
+  },
   "scripts": {
     "dev": "vite",
     "build": "npm run build:cli && vite build --outDir dist/web",
@@ -17,7 +21,11 @@
     "scan:self": "npm run build:cli && node dist-cli/cli/self.js",
     "pretest": "npm run build:cli"
   },
-  "dependencies": { "react": "^19", "react-dom": "^19" },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "react": "^19",
+    "react-dom": "^19"
+  },
   "devDependencies": {
     "@eslint/js": "^10",
     "@types/node": "^22",

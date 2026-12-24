@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { restore, sanitize, type Format, type FormatKind, type SanitizeResult } from '../core/index.js'
 import { presets } from './presets'
 import { useReducedMotion, VaultScene3D, type SceneAction } from './VaultScene3D'
@@ -296,5 +297,6 @@ export function App() {
         <Findings result={clean}/>
       </>}
     </main>
+    <Analytics />
   </div>
 }
